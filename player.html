@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>مشغّل موسوعة 6,000 جملة أمريكية • م/ عبدالرحمن أحمد</title>
+  <style>
+    :root {
+      --bg: #081519;
+      --bg-grad: radial-gradient(circle at top right, #12363c 0%, #081519 55%, #050d10 100%);
+      --card: #0e242a;
+      --card-hover: #133038;
+      --card-border: rgba(230, 191, 104, 0.22);
+      --gold: #e6bf68;
+      --gold-bright: #f5d88f;
+      --gold-dim: rgba(230, 191, 104, 0.14);
+      --teal: #1b5c63;
+      --text: #f3f7f8;
+      --muted: #9eb7be;
+      --success: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 90px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    /* Royal Top Header */
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, rgba(22, 73, 78, 0.92), rgba(11, 31, 36, 0.95));
+      border: 1px solid rgba(230, 191, 104, 0.35);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Navigation & Filters Panel */
+    .nav-panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lvl-pill {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lvl-pill:hover { border-color: var(--gold); color: var(--text); }
+    .lvl-pill.active {
+      background: var(--gold);
+      color: #0b1e22;
+      border-color: var(--gold);
+    }
+
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .select-grid { grid-template-columns: 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    select, .search-input {
+      width: 100%;
+      background: #09181c;
+      color: var(--text);
+      border: 1px solid rgba(230, 191, 104, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus, .search-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(230, 191, 104, 0.14);
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      gap: 8px;
+    }
+    .search-clear {
+      display: none;
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .search-clear.show { display: inline-block; }
+
+    /* Unit Hero Card */
+    .unit-hero {
+      background: linear-gradient(135deg, #133c42 0%, #0d272d 100%);
+      border: 1px solid rgba(230, 191, 104, 0.42);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid rgba(230, 191, 104, 0.4);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      direction: ltr;
+    }
+    .unit-nav-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-mini:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .btn-mini:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .h-en {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    .h-ar {
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Shadowing Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #ecc976, #d4a648);
+      color: #091a1e;
+      box-shadow: 0 4px 14px rgba(230, 191, 104, 0.28);
+    }
+    .btn-gold:hover { box-shadow: 0 6px 20px rgba(230, 191, 104, 0.42); }
+    .btn-stop {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-outline.active {
+      background: rgba(230, 191, 104, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .studio-settings {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .setting-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .setting-group select {
+      width: auto;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Deep-link Quick Banner */
+    .deeplink-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(230, 191, 104, 0.2), rgba(27, 92, 99, 0.35));
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: pulseGlow 1.8s infinite;
+    }
+    .deeplink-banner.show { display: flex; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 191, 104, 0.32); }
+      50% { box-shadow: 0 0 18px 2px rgba(230, 191, 104, 0.45); }
+    }
+
+    /* Live Status Bar */
+    .status-bar {
+      background: rgba(9, 24, 28, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .engine-tag {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Sentence Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .s-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(230, 191, 104, 0.48);
+    }
+    .s-card.playing {
+      border-color: var(--gold-bright);
+      background: #163b44;
+      box-shadow: 0 0 22px rgba(230, 191, 104, 0.26);
+    }
+    .s-card.target-highlight {
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 24px rgba(230, 191, 104, 0.35);
+    }
+    .s-card.mastered {
+      border-right: 4px solid var(--success);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      direction: ltr;
+    }
+    .play-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .s-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(230, 191, 104, 0.12);
+      border: 1px solid rgba(230, 191, 104, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 44px;
+      text-align: center;
+    }
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #1b5c63, #0f363b);
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+    .play-btn:hover {
+      background: var(--gold);
+      color: #091a1e;
+      transform: scale(1.06);
+    }
+    .s-card.playing .play-btn {
+      background: var(--gold);
+      color: #091a1e;
+    }
+
+    .text-col {
+      flex: 1;
+      min-width: 0;
+    }
+    .s-en {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: left;
+      direction: ltr;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .s-pron-box {
+      background: rgba(230, 191, 104, 0.08);
+      border: 1px solid rgba(230, 191, 104, 0.2);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+    }
+    .s-us {
+      font-size: 0.85rem;
+      color: #f4d68c;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .s-ar-pron {
+      font-size: 0.84rem;
+      color: #d6e4e7;
+      direction: rtl;
+      text-align: right;
+      margin-top: 3px;
+    }
+    .s-ar {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #c8f2e6;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Active Recall Hide Mode */
+    .recall-hidden .s-en,
+    .recall-hidden .s-pron-box {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s;
+    }
+    .recall-hidden.revealed .s-en,
+    .recall-hidden.revealed .s-pron-box {
+      filter: none;
+    }
+    .recall-hint {
+      display: none;
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      direction: rtl;
+      text-align: right;
+    }
+    .recall-hidden:not(.revealed) .recall-hint {
+      display: block;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+    }
+    .check-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .check-btn.done {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .jump-unit-btn {
+      background: rgba(230, 191, 104, 0.14);
+      border: 1px solid rgba(230, 191, 104, 0.35);
+      color: var(--gold-bright);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Floating Bottom Shadowing Mini-Bar */
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(7, 20, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(230, 191, 104, 0.38);
+      padding: 10px 14px;
+      display: none;
+      justify-content: center;
+      z-index: 50;
+    }
+    .floating-bar.show { display: flex; }
+    .floating-inner {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .float-text {
+      font-size: 0.85rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Brand Header -->
+    <div class="brand-bar">
+      <div>
+        <div class="brand-title">🎧 مشغّل موسوعة أهم 6,000 جملة في الإنجليزية الأمريكية (A1 → C1)</div>
+        <div class="brand-sub">إعداد وتأليف: م/ عبدالرحمن أحمد (ABDELRAHMAN AHMED) • 12 كتاباً • 300 وحدة • نطق أمريكي General American</div>
+      </div>
+      <div class="progress-pill" id="progressPill">✅ الإنجاز: 0 / 6,000</div>
+    </div>
+
+    <!-- Navigation & Filters -->
+    <div class="nav-panel">
+      <div class="level-pills" id="levelPills">
+        <button class="lvl-pill active" data-lvl="ALL">الكل (12 كتاباً)</button>
+        <button class="lvl-pill" data-lvl="A1">A1 (الكتاب 1-2)</button>
+        <button class="lvl-pill" data-lvl="A2">A2 (الكتاب 3-5)</button>
+        <button class="lvl-pill" data-lvl="B1">B1 (الكتاب 6-8)</button>
+        <button class="lvl-pill" data-lvl="B2">B2 (الكتاب 9-10)</button>
+        <button class="lvl-pill" data-lvl="B2+">B2+ / C1 (الكتاب 11-12)</button>
+      </div>
+
+      <div class="select-grid">
+        <div>
+          <label class="field-label" for="bookSelect">📚 اختر الكتاب (12 كتاباً)</label>
+          <select id="bookSelect"></select>
+        </div>
+        <div>
+          <label class="field-label" for="unitSelect">📑 اختر الوحدة (300 وحدة)</label>
+          <select id="unitSelect"></select>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="searchInput">🔍 بحث فوري في الـ 6,000 جملة (بالإنجليزي أو العربي أو رقم الجملة مثل 4441)</label>
+        <div class="search-row">
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث مثلاً: coffee أو interview أو 0015 أو قهوة..." autocomplete="off" />
+          <button id="clearSearchBtn" class="search-clear">✕ مسح</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deep Link Banner (when opened from PDF QR or Play button) -->
+    <div class="deeplink-banner" id="deepLinkBanner">
+      <div id="deepLinkMsg" style="font-weight:700; color:var(--gold-bright);"></div>
+      <button class="btn btn-gold" id="deepLinkPlayBtn">▶ تشغيل الصوت الآن</button>
+    </div>
+
+    <!-- Unit Hero & Shadowing Studio -->
+    <div class="unit-hero" id="unitHero">
+      <div class="hero-top">
+        <div class="badge" id="unitBadge">BOOK 01 • LEVEL A1 • UNIT 001</div>
+        <div class="unit-nav-btns">
+          <button class="btn-mini" id="prevUnitBtn">→ الوحدة السابقة</button>
+          <button class="btn-mini" id="nextUnitBtn">الوحدة التالية ←</button>
+        </div>
+      </div>
+      <h1 class="h-en" id="unitEn">Loading...</h1>
+      <div class="h-ar" id="unitAr">جاري تحميل الـ 6,000 جملة...</div>
+
+      <div class="controls-row">
+        <button class="btn btn-gold" id="btnShadow">🔊 تشغيل الوحدة كاملة (Shadowing)</button>
+        <button class="btn btn-stop" id="btnStop">⏹ إيقاف</button>
+        <button class="btn btn-outline" id="btnRecall">👁️ وضع الاختبار (إخفاء الإنجليزي)</button>
+      </div>
+
+      <div class="studio-settings">
+        <div class="setting-group">
+          <span>⏱️ وقفة الترديد:</span>
+          <select id="pauseSelect">
+            <option value="1500">1.5 ثانية (سريع)</option>
+            <option value="2500" selected>2.5 ثانية (مثالي)</option>
+            <option value="3500">3.5 ثانية (مريح)</option>
+            <option value="5000">5 ثوانٍ (جمل طويلة)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>⚡ السرعة:</span>
+          <select id="speedSelect">
+            <option value="0.75">0.75x (بطيء للتدقيق)</option>
+            <option value="0.88">0.88x (واضح)</option>
+            <option value="1.0" selected>1.0x (طبيعي أمريكي)</option>
+            <option value="1.15">1.15x (سريع)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>🔁 تكرار الجملة:</span>
+          <select id="repeatSelect">
+            <option value="1" selected>مرة واحدة (1x)</option>
+            <option value="2">مرتين (2x)</option>
+            <option value="3">3 مرات (3x)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Status -->
+    <div class="status-bar">
+      <div id="statusText">جاهز للتشغيل — اضغط على أي زر ▶ لسماع النطق الأمريكي فوراً.</div>
+      <div class="engine-tag" id="engineTag">الصوت: تلقائي (MP3 / US Neural)</div>
+    </div>
+
+    <!-- Cards Container -->
+    <div class="cards-list" id="cardsList"></div>
+
+    <div class="footer-note">
+      موسوعة أهم 6,000 جملة في الإنجليزية الأمريكية • إعداد وتأليف: م/ عبدالرحمن أحمد (ABDELRAHMAN AHMED)<br />
+      نصيحة التثبيت: اسمع الجملة، قلّد نفس الإيقاع والتشديد بصوت عالٍ، ثم فعّل «وضع الاختبار» وترجم من العربي للإنجليزي فوراً.
+    </div>
+  </div>
+
+  <!-- Floating Mini Bar while Shadowing -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-inner">
+      <div class="float-text" id="floatText">🔊 جاري تشغيل وضع الترديد...</div>
+      <button class="btn btn-stop" id="floatStopBtn" style="padding:7px 13px; font-size:0.82rem;">⏹ إيقاف</button>
+    </div>
+  </div>
+
+  <!-- Local offline dataset (works directly from phone/PC without a web server!) -->
+  <script src="sentences_data.js"></script>
+
+  <script>
+    (function () {
+      const BOOK_NAMES_AR = {
+        1: 'الكتاب 01 — تأسيس A1 (1 – 500)',
+        2: 'الكتاب 02 — إتقان A1 (501 – 1,000)',
+        3: 'الكتاب 03 — بداية A2 (1,001 – 1,500)',
+        4: 'الكتاب 04 — توسّع A2 (1,501 – 2,000)',
+        5: 'الكتاب 05 — إتقان A2 (2,001 – 2,500)',
+        6: 'الكتاب 06 — تأسيس B1 (2,501 – 3,000)',
+        7: 'الكتاب 07 — توسّع B1 (3,001 – 3,500)',
+        8: 'الكتاب 08 — إتقان B1 (3,501 – 4,000)',
+        9: 'الكتاب 09 — جوهر B2 (4,001 – 4,500)',
+        10: 'الكتاب 10 — توسّع B2 (4,501 – 5,000)',
+        11: 'الكتاب 11 — طلاقة B2+ (5,001 – 5,500)',
+        12: 'الكتاب 12 — التتويج وجسر C1 (5,501 – 6,000)'
+      };
+
+      let DATA = null;
+      let ALL_SENTENCES_INDEX = [];
+      let currentLevelFilter = 'ALL';
+      let currentBookNum = 1;
+      let currentUnit = null;
+      let recallMode = false;
+      let isPlayingSequence = false;
+      let stopToken = 0;
+      let activeAudio = null;
+      let mp3AvailableMap = {};
+      let preferredUSVoice = null;
+
+      // Saved mastered sentence IDs in localStorage
+      const STORAGE_KEY = 'eng6000_mastered_v1';
+      let masteredSet = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) masteredSet = new Set(saved);
+      } catch (e) {}
+
+      function saveMastered() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredSet)));
+        } catch (e) {}
+        updateProgressPill();
+      }
+
+      function updateProgressPill() {
+        const total = DATA ? DATA.total_sentences : 6000;
+        const pct = ((masteredSet.size / total) * 100).toFixed(1);
+        document.getElementById('progressPill').textContent = `✅ الإنجاز: ${masteredSet.size.toLocaleString()} / ${total.toLocaleString()} (${pct}%)`;
+      }
+
+      // DOM elements
+      const bookSelect = document.getElementById('bookSelect');
+      const unitSelect = document.getElementById('unitSelect');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const cardsList = document.getElementById('cardsList');
+      const statusText = document.getElementById('statusText');
+      const engineTag = document.getElementById('engineTag');
+      const floatingBar = document.getElementById('floatingBar');
+      const floatText = document.getElementById('floatText');
+      const deepLinkBanner = document.getElementById('deepLinkBanner');
+      const deepLinkMsg = document.getElementById('deepLinkMsg');
+      const deepLinkPlayBtn = document.getElementById('deepLinkPlayBtn');
+
+      // Pick best General American voice from Web Speech API
+      function loadUSVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const usVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en-us'));
+        const preferredPatterns = [
+          /google us english/i,
+          /andrew/i,
+          /ava/i,
+          /aria/i,
+          /jenny/i,
+          /samantha/i,
+          /natural/i,
+          /neural/i,
+          /microsoft.*online/i,
+          /alex/i
+        ];
+        for (const pat of preferredPatterns) {
+          const match = usVoices.find(v => pat.test(v.name));
+          if (match) { preferredUSVoice = match; return; }
+        }
+        preferredUSVoice = usVoices[0] || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+      }
+
+      if ('speechSynthesis' in window) {
+        loadUSVoices();
+        window.speechSynthesis.onvoiceschanged = loadUSVoices;
+      }
+
+      function stopAll() {
+        stopToken++;
+        isPlayingSequence = false;
+        if (activeAudio) {
+          try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+          activeAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+        floatingBar.classList.remove('show');
+      }
+
+      function sleep(ms, myToken) {
+        return new Promise(resolve => {
+          const start = Date.now();
+          const timer = setInterval(() => {
+            if (myToken !== stopToken || Date.now() - start >= ms) {
+              clearInterval(timer);
+              resolve();
+            }
+          }, 80);
+        });
+      }
+
+      function speakWithWebSpeech(text, rate, myToken) {
+        return new Promise(resolve => {
+          if (myToken !== stopToken || !('speechSynthesis' in window)) {
+            resolve(false);
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            if (preferredUSVoice) utter.voice = preferredUSVoice;
+            utter.onend = () => resolve(true);
+            utter.onerror = () => resolve(false);
+            engineTag.textContent = `الصوت: US Speech (${preferredUSVoice ? preferredUSVoice.name.slice(0, 22) : 'en-US'})`;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      function playMp3IfExists(sid, rate, myToken) {
+        return new Promise(resolve => {
+          if (myToken !== stopToken) { resolve(false); return; }
+          if (mp3AvailableMap[sid] === false) { resolve(false); return; }
+
+          const audio = new Audio(`audio/s${sid}.mp3`);
+          audio.playbackRate = rate;
+          activeAudio = audio;
+          let settled = false;
+
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            if (activeAudio === audio) activeAudio = null;
+            if (ok) mp3AvailableMap[sid] = true;
+            resolve(ok);
+          };
+
+          audio.onplaying = () => {
+            mp3AvailableMap[sid] = true;
+            engineTag.textContent = 'الصوت: Neural MP3 (جودة فائقة)';
+          };
+          audio.onended = () => finish(true);
+          audio.onerror = () => {
+            mp3AvailableMap[sid] = false;
+            finish(false);
+          };
+
+          audio.play().catch(() => {
+            // Could be missing MP3 or autoplay block
+            finish(false);
+          });
+        });
+      }
+
+      async function playSentenceOnce(s, myToken) {
+        if (myToken !== stopToken) return;
+        const rate = parseFloat(document.getElementById('speedSelect').value) || 1.0;
+        const card = document.querySelector(`.s-card[data-sid="${s.id}"]`);
+        document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+        if (card) {
+          card.classList.add('playing');
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        statusText.textContent = `🔊 جملة #${s.id}: ${s.en}`;
+        floatText.textContent = `🔊 #${s.id}: ${s.en}`;
+
+        const okMp3 = await playMp3IfExists(s.id, rate, myToken);
+        if (!okMp3 && myToken === stopToken) {
+          await speakWithWebSpeech(s.en, rate, myToken);
+        }
+      }
+
+      async function playSingleSentence(s) {
+        stopAll();
+        const myToken = stopToken;
+        const repeats = parseInt(document.getElementById('repeatSelect').value, 10) || 1;
+        const pauseMs = parseInt(document.getElementById('pauseSelect').value, 10) || 2500;
+
+        for (let r = 0; r < repeats; r++) {
+          if (myToken !== stopToken) return;
+          await playSentenceOnce(s, myToken);
+          if (r < repeats - 1 && myToken === stopToken) {
+            statusText.textContent = `🎙️ كرّر بصوت عالٍ الآن... (تكرار ${r + 2}/${repeats})`;
+            await sleep(pauseMs, myToken);
+          }
+        }
+        if (myToken === stopToken) {
+          document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+          statusText.textContent = `✅ تم تشغيل الجملة #${s.id} — اضغط أي جملة أخرى أو شغّل الوحدة كاملة.`;
+        }
+      }
+
+      async function playUnitShadowing(startFromIndex = 0) {
+        if (!currentUnit) return;
+        stopAll();
+        isPlayingSequence = true;
+        const myToken = stopToken;
+        floatingBar.classList.add('show');
+
+        const repeats = parseInt(document.getElementById('repeatSelect').value, 10) || 1;
+        const pauseMs = parseInt(document.getElementById('pauseSelect').value, 10) || 2500;
+        const list = currentUnit.sentences;
+
+        for (let i = startFromIndex; i < list.length; i++) {
+          const s = list[i];
+          for (let r = 0; r < repeats; r++) {
+            if (myToken !== stopToken) return;
+            await playSentenceOnce(s, myToken);
+            if (myToken !== stopToken) return;
+            const sec = (pauseMs / 1000).toFixed(1);
+            statusText.textContent = `🎙️ دورك الآن! كرّر الجملة #${s.id} بصوت عالٍ (${sec} ث)...`;
+            floatText.textContent = `🎙️ كرّر الآن #${s.id} (${i + 1}/${list.length}) — وقفة ${sec}ث`;
+            await sleep(pauseMs, myToken);
+          }
+        }
+
+        if (myToken === stopToken) {
+          isPlayingSequence = false;
+          floatingBar.classList.remove('show');
+          document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+          statusText.textContent = `🎉 ممتاز! أنهيت ترديد الوحدة ${currentUnit.unit_id} بالكامل (${list.length} جملة)!`;
+        }
+      }
+
+      function matchesLevel(bookLevel, filter) {
+        if (filter === 'ALL') return true;
+        if (filter === 'B2+') return bookLevel.includes('B2+') || bookLevel.includes('C1');
+        if (filter === 'B2') return bookLevel === 'B2';
+        return bookLevel === filter;
+      }
+
+      function populateBooks() {
+        const booksMap = new Map();
+        DATA.units.forEach(u => {
+          if (!booksMap.has(u.book_num)) {
+            booksMap.set(u.book_num, { book_num: u.book_num, level: u.level });
+          }
+        });
+
+        bookSelect.innerHTML = '';
+        let firstAvailable = null;
+        Array.from(booksMap.values())
+          .filter(b => matchesLevel(b.level, currentLevelFilter))
+          .forEach(b => {
+            const opt = document.createElement('option');
+            opt.value = b.book_num;
+            opt.textContent = BOOK_NAMES_AR[b.book_num] || `Book ${b.book_num} (${b.level})`;
+            bookSelect.appendChild(opt);
+            if (firstAvailable === null) firstAvailable = b.book_num;
+          });
+
+        const hasCurrent = Array.from(bookSelect.options).some(o => Number(o.value) === currentBookNum);
+        currentBookNum = hasCurrent ? currentBookNum : (firstAvailable || 1);
+        bookSelect.value = String(currentBookNum);
+      }
+
+      function populateUnits(selectedUnitId) {
+        const unitsInBook = DATA.units.filter(u => u.book_num === currentBookNum);
+        unitSelect.innerHTML = '';
+        unitsInBook.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u.unit_id;
+          const cleanAr = u.title_ar.replace(/^الوحدة\s*\d+\s*[:：\-]?\s*/, '');
+          opt.textContent = `الوحدة ${u.unit_num} — ${cleanAr}`;
+          unitSelect.appendChild(opt);
+        });
+        if (selectedUnitId && unitsInBook.some(u => u.unit_id === selectedUnitId)) {
+          unitSelect.value = selectedUnitId;
+        } else if (unitsInBook.length > 0) {
+          unitSelect.value = unitsInBook[0].unit_id;
+        }
+      }
+
+      function buildSentenceCard(s, unitMeta, showJumpBtn = false) {
+        const card = document.createElement('div');
+        card.className = 's-card' + (recallMode ? ' recall-hidden' : '') + (masteredSet.has(s.id) ? ' mastered' : '');
+        card.dataset.sid = s.id;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="play-col">
+              <div class="s-num">#${s.id}</div>
+              <button class="play-btn" title="تشغيل الجملة #${s.id}">▶</button>
+            </div>
+            <div class="text-col">
+              <div class="recall-hint">👁️ اضغط على النص الإنجليزي لإظهاره والتأكد من إجابتك</div>
+              <div class="s-en">${escapeHtml(s.en)}</div>
+              <div class="s-pron-box">
+                <div class="s-us"><strong>US:</strong> /${escapeHtml(s.us || '')}/</div>
+                <div class="s-ar-pron"><strong>النطق التقريبي:</strong> ${escapeHtml(s.ar_pron || '')}</div>
+              </div>
+              <div class="s-ar">${escapeHtml(s.ar)}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="check-btn ${masteredSet.has(s.id) ? 'done' : ''}">
+              ${masteredSet.has(s.id) ? '✅ تم الإتقان' : '☐ علّم كمتقَن'}
+            </button>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span style="color:var(--muted); font-size:0.74rem;">${unitMeta.book} • ${unitMeta.level} • الوحدة ${unitMeta.unit_num}</span>
+              ${showJumpBtn ? `<button class="jump-unit-btn">افتح الوحدة ${unitMeta.unit_num} ↗</button>` : ''}
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.play-btn').onclick = (e) => {
+          e.stopPropagation();
+          playSingleSentence(s);
+        };
+        card.querySelector('.s-en').onclick = () => {
+          if (recallMode && !card.classList.contains('revealed')) {
+            card.classList.add('revealed');
+          } else {
+            playSingleSentence(s);
+          }
+        };
+        const chk = card.querySelector('.check-btn');
+        chk.onclick = () => {
+          if (masteredSet.has(s.id)) {
+            masteredSet.delete(s.id);
+            card.classList.remove('mastered');
+            chk.classList.remove('done');
+            chk.textContent = '☐ علّم كمتقَن';
+          } else {
+            masteredSet.add(s.id);
+            card.classList.add('mastered');
+            chk.classList.add('done');
+            chk.textContent = '✅ تم الإتقان';
+          }
+          saveMastered();
+        };
+
+        if (showJumpBtn) {
+          card.querySelector('.jump-unit-btn').onclick = () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('show');
+            openUnitById(unitMeta.unit_id, s.id, false);
+          };
+        }
+
+        return card;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderUnit(unit, highlightSid = null) {
+        currentUnit = unit;
+        document.getElementById('unitHero').style.display = 'block';
+        document.getElementById('unitBadge').textContent = `${unit.book.toUpperCase()} • LEVEL ${unit.level} • UNIT ${unit.unit_id}`;
+        document.getElementById('unitEn').textContent = `Unit ${unit.unit_num}: ${unit.title_en}`;
+        document.getElementById('unitAr').textContent = unit.title_ar;
+
+        document.getElementById('prevUnitBtn').disabled = unit.unit_num <= 1;
+        document.getElementById('nextUnitBtn').disabled = unit.unit_num >= DATA.units.length;
+
+        cardsList.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        unit.sentences.forEach(s => {
+          const card = buildSentenceCard(s, unit, false);
+          if (highlightSid && s.id === highlightSid) {
+            card.classList.add('target-highlight');
+          }
+          frag.appendChild(card);
+        });
+        cardsList.appendChild(frag);
+
+        // Update browser URL cleanly without reloading
+        try {
+          const newUrl = highlightSid ? `?s=${highlightSid}` : `?unit=${unit.unit_id}`;
+          window.history.replaceState(null, '', newUrl);
+        } catch (e) {}
+
+        if (highlightSid) {
+          const targetEl = document.querySelector(`.s-card[data-sid="${highlightSid}"]`);
+          if (targetEl) {
+            setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180);
+          }
+        }
+      }
+
+      function openUnitById(unitIdRaw, highlightSid = null, showBanner = false) {
+        stopAll();
+        const padded = String(unitIdRaw).padStart(3, '0');
+        const unit = DATA.units.find(u => u.unit_id === padded || String(u.unit_num) === String(Number(unitIdRaw))) || DATA.units[0];
+
+        // Ensure level filter doesn't hide this book
+        if (!matchesLevel(unit.level, currentLevelFilter)) {
+          currentLevelFilter = 'ALL';
+          document.querySelectorAll('.lvl-pill').forEach(p => p.classList.toggle('active', p.dataset.lvl === 'ALL'));
+        }
+        currentBookNum = unit.book_num;
+        populateBooks();
+        populateUnits(unit.unit_id);
+        renderUnit(unit, highlightSid);
+
+        if (showBanner) {
+          if (highlightSid) {
+            const sentObj = unit.sentences.find(x => x.id === highlightSid);
+            if (sentObj) {
+              deepLinkMsg.textContent = `🎯 الجملة #${sentObj.id} جاهزة من الكتاب: "${sentObj.en}"`;
+              deepLinkPlayBtn.textContent = `▶ اسمع الجملة #${sentObj.id}`;
+              deepLinkPlayBtn.onclick = () => {
+                deepLinkBanner.classList.remove('show');
+                playSingleSentence(sentObj);
+              };
+              deepLinkBanner.classList.add('show');
+            }
+          } else {
+            deepLinkMsg.textContent = `📱 تم فتح ${unit.title_ar} عبر QR Code / رابط الكتاب`;
+            deepLinkPlayBtn.textContent = `🔊 تشغيل الوحدة ${unit.unit_num} كاملة (Shadowing)`;
+            deepLinkPlayBtn.onclick = () => {
+              deepLinkBanner.classList.remove('show');
+              playUnitShadowing(0);
+            };
+            deepLinkBanner.classList.add('show');
+          }
+        } else {
+          deepLinkBanner.classList.remove('show');
+        }
+      }
+
+      function runInstantSearch(query) {
+        const q = query.trim();
+        clearSearchBtn.classList.toggle('show', q.length > 0);
+        if (!q) {
+          if (currentUnit) renderUnit(currentUnit);
+          statusText.textContent = 'جاهز للتشغيل — اضغط على أي زر ▶ لسماع النطق الأمريكي فوراً.';
+          return;
+        }
+
+        stopAll();
+        deepLinkBanner.classList.remove('show');
+        document.getElementById('unitHero').style.display = 'none';
+
+        const qLower = q.toLowerCase().replace(/^#/, '');
+        const qNumPadded = /^\d+$/.test(qLower) ? qLower.padStart(4, '0') : null;
+
+        const matches = [];
+        for (let i = 0; i < ALL_SENTENCES_INDEX.length; i++) {
+          const item = ALL_SENTENCES_INDEX[i];
+          if (
+            (qNumPadded && item.s.id === qNumPadded) ||
+            item.haystack.includes(qLower)
+          ) {
+            matches.push(item);
+            if (matches.length >= 60) break;
+          }
+        }
+
+        cardsList.innerHTML = '';
+        if (matches.length === 0) {
+          statusText.textContent = `لم يتم العثور على نتائج لـ «${q}» — جرّب كلمة أخرى.`;
+          cardsList.innerHTML = `<div class="s-card" style="text-align:center; color:var(--muted); padding:26px;">لا توجد جمل مطابقة للبحث «${escapeHtml(q)}».</div>`;
+          return;
+        }
+
+        statusText.textContent = `🔍 نتائج البحث عن «${q}»: عرض ${matches.length}${matches.length === 60 ? '+' : ''} جملة من أصل 6,000.`;
+        const frag = document.createDocumentFragment();
+        matches.forEach(m => frag.appendChild(buildSentenceCard(m.s, m.unit, true)));
+        cardsList.appendChild(frag);
+      }
+
+      // Wire events
+      document.getElementById('levelPills').onclick = (e) => {
+        const btn = e.target.closest('.lvl-pill');
+        if (!btn) return;
+        currentLevelFilter = btn.dataset.lvl;
+        document.querySelectorAll('.lvl-pill').forEach(p => p.classList.toggle('active', p === btn));
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('show');
+        populateBooks();
+        populateUnits(null);
+        openUnitById(unitSelect.value, null, false);
+      };
+
+      bookSelect.onchange = () => {
+        currentBookNum = Number(bookSelect.value);
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('show');
+        populateUnits(null);
+        openUnitById(unitSelect.value, null, false);
+      };
+
+      unitSelect.onchange = () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.remove('show');
+        openUnitById(unitSelect.value, null, false);
+      };
+
+      document.getElementById('prevUnitBtn').onclick = () => {
+        if (currentUnit && currentUnit.unit_num > 1) {
+          openUnitById(currentUnit.unit_num - 1, null, false);
+        }
+      };
+      document.getElementById('nextUnitBtn').onclick = () => {
+        if (currentUnit && currentUnit.unit_num < DATA.units.length) {
+          openUnitById(currentUnit.unit_num + 1, null, false);
+        }
+      };
+
+      document.getElementById('btnShadow').onclick = () => {
+        deepLinkBanner.classList.remove('show');
+        playUnitShadowing(0);
+      };
+      document.getElementById('btnStop').onclick = stopAll;
+      document.getElementById('floatStopBtn').onclick = stopAll;
+
+      document.getElementById('btnRecall').onclick = (e) => {
+        recallMode = !recallMode;
+        e.currentTarget.classList.toggle('active', recallMode);
+        e.currentTarget.textContent = recallMode ? '👁️ إظهار الإنجليزي للجميع' : '👁️ وضع الاختبار (إخفاء الإنجليزي)';
+        document.querySelectorAll('.s-card').forEach(c => {
+          c.classList.toggle('recall-hidden', recallMode);
+          c.classList.remove('revealed');
+        });
+      };
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => runInstantSearch(searchInput.value), 160);
+      });
+      clearSearchBtn.onclick = () => {
+        searchInput.value = '';
+        runInstantSearch('');
+      };
+
+      // Initialize app
+      async function init() {
+        try {
+          if (window.BOOK_6000_DATA && Array.isArray(window.BOOK_6000_DATA.units)) {
+            DATA = window.BOOK_6000_DATA;
+          } else {
+            const res = await fetch('sentences.json');
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            DATA = await res.json();
+          }
+        } catch (err) {
+          statusText.textContent = '⚠️ تأكد من وجود ملف sentences.json أو sentences_data.js في نفس المجلد بجوار player.html.';
+          return;
+        }
+
+        // Build instant search index
+        ALL_SENTENCES_INDEX = [];
+        DATA.units.forEach(u => {
+          u.sentences.forEach(s => {
+            ALL_SENTENCES_INDEX.push({
+              s,
+              unit: u,
+              haystack: `${s.id} ${s.en} ${s.us || ''} ${s.ar_pron || ''} ${s.ar}`.toLowerCase()
+            });
+          });
+        });
+
+        updateProgressPill();
+
+        // Parse deep links: ?s=0001 or ?unit=001 or ?book=3
+        const params = new URLSearchParams(window.location.search);
+        const qSentence = params.get('s');
+        const qUnit = params.get('unit');
+        const qBook = params.get('book');
+
+        if (qSentence) {
+          const targetSid = String(qSentence).replace(/\D/g, '').padStart(4, '0');
+          const foundUnit = DATA.units.find(u => u.sentences.some(s => s.id === targetSid));
+          if (foundUnit) {
+            openUnitById(foundUnit.unit_id, targetSid, true);
+            return;
+          }
+        }
+
+        if (qUnit) {
+          openUnitById(qUnit, null, true);
+          return;
+        }
+
+        if (qBook) {
+          const bnum = Math.min(12, Math.max(1, parseInt(qBook, 10) || 1));
+          const firstU = DATA.units.find(u => u.book_num === bnum) || DATA.units[0];
+          openUnitById(firstU.unit_id, null, false);
+          return;
+        }
+
+        openUnitById('001', null, false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
