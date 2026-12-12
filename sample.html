@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>تجربة مجانية ناطقة • موسوعة أهم 6,000 جملة أمريكية • م/ عبدالرحمن أحمد</title>
+  <style>
+    :root {
+      --bg: #081519;
+      --bg-grad: radial-gradient(circle at top right, #12363c 0%, #081519 55%, #050d10 100%);
+      --card: #0e242a;
+      --card-hover: #133038;
+      --card-border: rgba(230, 191, 104, 0.24);
+      --gold: #e6bf68;
+      --gold-bright: #f5d88f;
+      --gold-dim: rgba(230, 191, 104, 0.14);
+      --teal: #1b5c63;
+      --text: #f3f7f8;
+      --muted: #9eb7be;
+      --success: #34d399;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 92px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 14px 13px 36px; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 14px 16px; background: linear-gradient(135deg, rgba(20, 68, 74, 0.95), rgba(10, 28, 33, 0.96));
+      border: 1.5px solid rgba(230, 191, 104, 0.45); border-radius: var(--radius); margin-bottom: 12px;
+    }
+    .sample-chip {
+      display: inline-block; background: linear-gradient(135deg, #ecc976, #d4a648);
+      color: #091a1e; font-size: 0.72rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .brand-title { font-size: 1.06rem; font-weight: 800; color: var(--gold-bright); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .progress-pill {
+      display: flex; align-items: center; gap: 7px; background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.8rem; color: var(--gold); font-weight: 700;
+    }
+    .tabs-panel { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
+    .tabs-label { font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+    .unit-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .unit-tabs { grid-template-columns: 1fr; } }
+    .u-tab {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px; padding: 10px 12px; text-align: right; cursor: pointer; color: var(--text);
+      font-family: inherit; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .u-tab.active {
+      background: linear-gradient(135deg, rgba(230, 191, 104, 0.22), rgba(27, 92, 99, 0.42));
+      border: 1.5px solid var(--gold-bright);
+    }
+    .u-tab-title { font-size: 0.86rem; font-weight: 800; color: #fff; }
+    .u-tab.active .u-tab-title { color: var(--gold-bright); }
+    .u-tab-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .u-tab-lvl {
+      background: var(--gold-dim); color: var(--gold-bright); border: 1px solid rgba(230, 191, 104, 0.4);
+      border-radius: 8px; padding: 3px 8px; font-size: 0.72rem; font-weight: 800; direction: ltr; white-space: nowrap;
+    }
+    .u-tab.active .u-tab-lvl { background: var(--gold); color: #091a1e; }
+    .deeplink-banner {
+      display: none; background: linear-gradient(135deg, rgba(230, 191, 104, 0.22), rgba(27, 92, 99, 0.38));
+      border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .deeplink-banner.show { display: flex; }
+    .unit-hero {
+      background: linear-gradient(135deg, #133c42 0%, #0d272d 100%);
+      border: 1px solid rgba(230, 191, 104, 0.42); border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badge {
+      display: inline-block; background: var(--gold-dim); color: var(--gold-bright);
+      border: 1px solid rgba(230, 191, 104, 0.4); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; direction: ltr;
+    }
+    .h-en { font-size: 1.18rem; font-weight: 800; color: #ffffff; direction: ltr; text-align: left; margin-bottom: 4px; }
+    .h-ar { font-size: 1rem; color: var(--gold-bright); font-weight: 700; margin-bottom: 4px; }
+    .h-desc { font-size: 0.83rem; color: #cfe0e4; margin-bottom: 13px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, #ecc976, #d4a648); color: #091a1e; }
+    .btn-stop { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-outline.active { background: rgba(230, 191, 104, 0.2); border-color: var(--gold); color: var(--gold-bright); }
+    .studio-settings {
+      margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; color: var(--muted);
+    }
+    .setting-group { display: flex; align-items: center; gap: 5px; }
+    .setting-group select {
+      background: #09181c; color: var(--text); border: 1px solid rgba(230, 191, 104, 0.32);
+      border-radius: 8px; padding: 5px 8px; font-size: 0.78rem; font-family: inherit;
+    }
+    .status-bar {
+      background: rgba(9, 24, 28, 0.94); border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 9px 13px; margin-bottom: 12px; font-size: 0.83rem; color: var(--gold-bright);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .engine-tag {
+      font-size: 0.73rem; color: #a7f3d0; background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 999px; font-weight: 700;
+    }
+    .cards-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 13px 14px; }
+    .s-card.playing { border-color: var(--gold-bright); background: #163b44; box-shadow: 0 0 22px rgba(230, 191, 104, 0.28); }
+    .s-card.target-highlight { border: 2px solid var(--gold-bright); }
+    .s-card.mastered { border-right: 4px solid var(--success); }
+    .card-top { display: flex; align-items: flex-start; gap: 11px; direction: ltr; }
+    .play-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+    .s-num {
+      font-size: 0.72rem; font-weight: 800; color: var(--gold); background: rgba(230, 191, 104, 0.12);
+      border: 1px solid rgba(230, 191, 104, 0.3); padding: 2px 7px; border-radius: 999px; min-width: 44px; text-align: center;
+    }
+    .play-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #1b5c63, #0f363b); color: var(--gold-bright);
+      font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .play-btn:hover, .s-card.playing .play-btn { background: var(--gold); color: #091a1e; }
+    .text-col { flex: 1; min-width: 0; }
+    .s-en { font-size: 1.06rem; font-weight: 700; color: #ffffff; text-align: left; direction: ltr; margin-bottom: 6px; cursor: pointer; }
+    .s-pron-box {
+      background: rgba(230, 191, 104, 0.08); border: 1px solid rgba(230, 191, 104, 0.2);
+      border-radius: 9px; padding: 7px 10px; margin-bottom: 7px;
+    }
+    .s-us { font-size: 0.84rem; color: #f4d68c; direction: ltr; text-align: left; }
+    .s-ar-pron { font-size: 0.83rem; color: #d6e4e7; direction: rtl; text-align: right; margin-top: 3px; }
+    .s-ar { font-size: 0.97rem; font-weight: 700; color: #c8f2e6; direction: rtl; text-align: right; }
+    .recall-hidden .s-en, .recall-hidden .s-pron-box { filter: blur(7px); user-select: none; }
+    .recall-hidden.revealed .s-en, .recall-hidden.revealed .s-pron-box { filter: none; }
+    .recall-hint { display: none; font-size: 0.74rem; color: var(--gold); margin-bottom: 4px; direction: rtl; text-align: right; }
+    .recall-hidden:not(.revealed) .recall-hint { display: block; }
+    .card-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.76rem;
+    }
+    .check-btn {
+      background: transparent; border: 1px solid rgba(255, 255, 255, 0.16); color: var(--muted);
+      border-radius: 8px; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 0.75rem; font-weight: 700;
+    }
+    .check-btn.done { background: rgba(52, 211, 153, 0.16); border-color: var(--success); color: var(--success); }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(145deg, #102f36 0%, #0a1b24 100%);
+      border: 2px solid var(--gold); border-radius: 16px; padding: 20px 18px; text-align: center;
+    }
+    .lock-pill {
+      display: inline-block; background: rgba(230, 191, 104, 0.16); border: 1px solid rgba(230, 191, 104, 0.5);
+      color: var(--gold-bright); font-size: 0.78rem; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .cta-title { font-size: 1.2rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
+    .cta-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; line-height: 1.65; }
+    .btn-cta-big { width: 100%; max-width: 440px; justify-content: center; padding: 13px 20px; font-size: 0.98rem; border-radius: 12px; }
+    .pay-note { margin-top: 10px; font-size: 0.78rem; color: #a7f3d0; font-weight: 700; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(7, 20, 24, 0.97);
+      border-top: 1.5px solid rgba(230, 191, 104, 0.45); padding: 9px 13px; display: flex; justify-content: center; z-index: 50;
+    }
+    .sticky-inner { width: 100%; max-width: 920px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sticky-text { font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-bar">
+      <div>
+        <div class="sample-chip">🎁 عينة مجانية ناطقة بصوت أمريكي بشري حقيقي</div>
+        <div class="brand-title">🎧 موسوعة أهم 6,000 جملة في الإنجليزية الأمريكية (A1 → B2+)</div>
+        <div class="brand-sub">إعداد وتأليف: م/ عبدالرحمن أحمد • جرّب 4 وحدات مختارة (80 جملة) من أصل 300 وحدة</div>
+      </div>
+      <div class="progress-pill" id="progressPill">✅ الإنجاز: 0 / 80</div>
+    </div>
+    <div class="tabs-panel">
+      <div class="tabs-label">👇 اختار أي مستوى من الـ 4 وحدات دول وجرّب الصوت البشري ووضع الترديد (Shadowing) بنفسك:</div>
+      <div class="unit-tabs" id="unitTabs"></div>
+    </div>
+    <div class="deeplink-banner" id="deepLinkBanner">
+      <div id="deepLinkMsg" style="font-weight:700; color:var(--gold-bright); font-size:0.86rem;"></div>
+      <button class="btn btn-gold" id="deepLinkPlayBtn">▶ تشغيل الصوت الآن</button>
+    </div>
+    <div class="unit-hero">
+      <div class="hero-top">
+        <div class="badge" id="unitBadge">BOOK 01 • LEVEL A1 • UNIT 020</div>
+        <span style="font-size:0.76rem; color:var(--muted);">20 جملة ناطقة • صوت بشري Neural MP3</span>
+      </div>
+      <h1 class="h-en" id="unitEn">Loading...</h1>
+      <div class="h-ar" id="unitAr"></div>
+      <div class="h-desc" id="unitDesc"></div>
+      <div class="controls-row">
+        <button class="btn btn-gold" id="btnShadow">🔊 تشغيل الوحدة كاملة (Shadowing)</button>
+        <button class="btn btn-stop" id="btnStop">⏹ إيقاف</button>
+        <button class="btn btn-outline" id="btnRecall">👁️ وضع الاختبار (إخفاء الإنجليزي)</button>
+      </div>
+      <div class="studio-settings">
+        <div class="setting-group">
+          <span>⏱️ وقفة الترديد:</span>
+          <select id="pauseSelect">
+            <option value="1500">1.5 ثانية (سريع)</option>
+            <option value="2500" selected>2.5 ثانية (مثالي)</option>
+            <option value="3500">3.5 ثانية (مريح)</option>
+            <option value="5000">5 ثوانٍ (جمل طويلة)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>⚡ السرعة:</span>
+          <select id="speedSelect">
+            <option value="0.75">0.75x (بطيء)</option>
+            <option value="0.88">0.88x (واضح)</option>
+            <option value="1.0" selected>1.0x (طبيعي أمريكي)</option>
+            <option value="1.15">1.15x (سريع)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>🔁 تكرار:</span>
+          <select id="repeatSelect">
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div id="statusText">جاهز للتشغيل — اضغط على أي زر ▶ لسماع النطق الأمريكي البشري فوراً.</div>
+      <div class="engine-tag" id="engineTag">🎙️ صوت أمريكي بشري (Neural MP3)</div>
+    </div>
+    <div class="cards-list" id="cardsList"></div>
+    <div class="cta-box" id="orderBox">
+      <div class="lock-pill">🔒 باقي 296 وحدة كاملة (5,920 جملة ناطقة) في النسخة الكاملة</div>
+      <div class="cta-title">عجبك الأسلوب والصوت البشري؟ امتلك الموسوعة الكاملة مدى الحياة!</div>
+      <div class="cta-sub">
+        المشغّل الصوتي التفاعلي الكامل لـ <strong>6,000 جملة أمريكية بصوت بشري حقيقي</strong> (من التأسيس <strong>A1</strong> حتى الطلاقة المتقدمة <strong>B2+ وجسر C1</strong> بـ صفر تكرار) + <strong>12 كتاب مراجعة تفاعلي</strong> (713 صفحة) — معاك مدى الحياة بدون اشتراكات!
+      </div>
+      <div class="single-offer-card" style="background:linear-gradient(135deg, rgba(230,191,104,0.16), rgba(16,47,54,0.75)); border:1.8px solid #f5d88f; border-radius:14px; padding:16px 15px; margin-bottom:16px; text-align:center;">
+        <div style="display:inline-block; background:#dc2626; color:#fff; font-size:0.75rem; font-weight:900; padding:3px 13px; border-radius:999px; margin-bottom:8px;">🔥 عرض الإطلاق (لأول 30 نسخة فقط — خصم 50%)</div>
+        <div style="font-size:1.02rem; font-weight:800; color:#f5d88f; margin-bottom:6px;">👑 المشغّل الصوتي الكامل + الـ 12 كتاباً على بعض</div>
+        <div style="margin-bottom:10px;">
+          <span style="font-size:1.8rem; font-weight:900; color:#ffffff;">75 جنيه فقط</span>
+          <span style="font-size:0.95rem; color:#9eb7be; text-decoration:line-through; margin-right:8px;">بدل 150 جنيه</span>
+        </div>
+        <div style="text-align:right; font-size:0.82rem; color:#e2f1f3; line-height:1.85; max-width:540px; margin:0 auto; background:rgba(0,0,0,0.22); border-radius:10px; padding:10px 13px; border:1px solid rgba(255,255,255,0.08);">
+          ✅ <strong>المشغّل التفاعلي الكامل (6,000 صوت بشري Neural MP3)</strong> شغّال من موبايلك مدى الحياة<br/>
+          ✅ <strong>وضع الترديد (Shadowing)</strong> + <strong>وضع الاختبار</strong> + <strong>بحث فوري</strong> في الـ 6,000 جملة<br/>
+          ✅ <strong>12 كتاب مراجعة متدرج (300 وحدة • 713 صفحة)</strong> من الصفر A1 حتى B2+ وجسر C1<br/>
+          ✅ <strong>دفع مرة واحدة فقط</strong> بدون اشتراكات شهرية — استلام فوري بعد التحويل
+        </div>
+      </div>
+      <a class="btn btn-gold btn-cta-big" href="https://www.facebook.com/share/1FtTpiALPN/" target="_blank" rel="noopener">
+        💬 اطلب النسخة الكاملة الآن عبر صفحتنا على فيسبوك ↗
+      </a>
+      <div class="pay-note">⚡ الدفع: فودافون كاش فقط • الاستلام فوري بعد التحويل مباشرة</div>
+    </div>
+  </div>
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner" id="stickyCtaView">
+      <div class="sticky-text">🔥 عرض أول 30 نسخة: المشغّل الكامل + 12 كتاب بـ 75ج بس (بدل 150ج)</div>
+      <a class="btn btn-gold" href="https://www.facebook.com/share/1FtTpiALPN/" target="_blank" rel="noopener" style="padding:8px 14px; font-size:0.82rem; white-space:nowrap;">اطلبها الآن 💬</a>
+    </div>
+    <div class="sticky-inner" id="stickyShadowView" style="display:none;">
+      <div class="sticky-text" id="floatText">🔊 جاري تشغيل وضع الترديد...</div>
+      <button class="btn btn-stop" id="floatStopBtn" style="padding:7px 13px; font-size:0.82rem;">⏹ إيقاف</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DATA = {
+        units: [
+          {
+            book: "Book 1", level: "A1", unit_num: 20, unit_id: "020",
+            short_tab: "A1 • الدردشة والردود السريعة",
+            title_en: "Everyday Short Reactions & Social Small Talk",
+            title_ar: "الوحدة 20: الردود السريعة وكلام الدردشة اليومية",
+            desc_ar: "عبارات قصيرة وذهبية تخليك تتفاعل في الكلام زي الأمريكيين من غير ما تسكت أو تتوتر.",
+            sentences: [
+              {id:"0381",en:"Sounds good to me!",us:"sowndz gud duh mee",ar_pron:"ساوندز جُد دَ مي",ar:"تمام ومناسب جداً ليا!"},
+              {id:"0382",en:"That makes total sense.",us:"dhat mayks TOH-duhl sens",ar_pron:"ذَات ميكس توضِل سِنس",ar:"الكلام ده منطقي تماماً."},
+              {id:"0383",en:"Fair enough—I agree with you.",us:"fair ih-NUHF — ay uh-GREE widh yoo",ar_pron:"فير إنَف — آي أجري وِذ يو",ar:"كلام معقول — أتفق معاك."},
+              {id:"0384",en:"I have no idea, honestly.",us:"ay hav noh ay-DEE-uh, AH-nist-lee",ar_pron:"آي هاڤ نو آيديـا، آنِستلي",ar:"بصراحة، معنديش أي فكرة."},
+              {id:"0385",en:"Give me a second—I'll be right back.",us:"giv mee uh SEH-kind — ayl bee rayt bak",ar_pron:"جِڤ مي أَ سِكَند — آيل بي رايت باك",ar:"إديني ثانية — راجعلك حالاً."},
+              {id:"0386",en:"Take your time—there's no rush.",us:"tayk yoor taym — dherz noh ruhsh",ar_pron:"تايك يور تايم — ذيرز نو رَش",ar:"خد وقتك خالص — مفيش أي استعجال."},
+              {id:"0387",en:"No worries—it happens to everyone.",us:"noh WER-eez — it HA-pinz duh EV-ree-wuhn",ar_pron:"نو ويريز — إت هابِنز دَ إيـڤريوَن",ar:"ولا يهمك — بتحصل مع كل الناس."},
+              {id:"0388",en:"Really? I didn't know that!",us:"REE-lee? ay DID-nt noh dhat",ar_pron:"ريلي؟ آي دِدنت نو ذَات",ar:"بجد؟ مكنتش أعرف كده!"},
+              {id:"0389",en:"That's so true!",us:"dhats soh troo",ar_pron:"ذَاتس سو ترو",ar:"ده حقيقي جداً!"},
+              {id:"0390",en:"You're completely right.",us:"yoor kuhm-PLEET-lee rayt",ar_pron:"يور كَمبليتلي رايت",ar:"عندك حق تماماً."},
+              {id:"0391",en:"I'm not sure yet—let me check.",us:"aym naht sher yet — leh-mee chek",ar_pron:"آيم نات شير يِت — لِـمي تْشِك",ar:"لسه مش متأكد — خليني أتأكد الأول."},
+              {id:"0392",en:"Never mind—it's not important.",us:"NEH-ver maynd — its nah-dim-POR-tint",ar_pron:"نِـڤَر مايند — إتس ناضِمبورتِنت",ar:"ولا يهمك، خلاص — مش مهم."},
+              {id:"0393",en:"Wait—what did you just say?",us:"wayt — wuh-did yoo juhst say",ar_pron:"وايت — وَضِد يو جَست ساي؟",ar:"استنى — أنت لسه قايل إيه دلوقتي؟"},
+              {id:"0394",en:"Let's keep in touch!",us:"lets keep in tuhch",ar_pron:"لِتس كيب إن تَتش",ar:"خلينا على تواصل!"},
+              {id:"0395",en:"Same here—I feel the exact same way.",us:"saym heer — ay feel dhee ig-ZAKT saym way",ar_pron:"سايم هير — آي فيل ذي إجزاكت سايم واي",ar:"وأنا كمان — حاسس بنفس الإحساس بالظبط."},
+              {id:"0396",en:"Just in case, let's bring some extra water.",us:"juhst in kays, lets bring suhm EK-struh WAH-der",ar_pron:"جَست إن كايس، لِتس برينج سَم إكسترا واضَر",ar:"للاحتياط بس، خلينا نجيب مية زيادة."},
+              {id:"0397",en:"By the way, did you finish that book?",us:"bay dhuh way, did yoo FIH-nish dhat buk",ar_pron:"باي ذَ واي، دِد يو فِنِش ذَات بُك؟",ar:"على فكرة، خلصت الكتاب ده؟"},
+              {id:"0398",en:"Believe it or not, I learned that in one week.",us:"bih-LEE-vih-der naht, ay lernd dhat in wuhn week",ar_pron:"بِليـڤِضَر نات، آي ليرند ذَات إن وَن ويك",ar:"تصدق أو متصدقش، اتعلمت ده في أسبوع واحد."},
+              {id:"0399",en:"Good point—I didn't think of that.",us:"gud poynt — ay DID-nt thingk uhv dhat",ar_pron:"جُد بوينت — آي دِدنت ثينك أڤ ذَات",ar:"نقطة حلوة — مفكرتش فيها دي."},
+              {id:"0400",en:"Keep going—you're doing an amazing job!",us:"keep GOH-ing — yoor DOO-ing an uh-MAY-zing jahb",ar_pron:"كيب جوينج — يور دوينج أن أمايزينج جاب",ar:"كمّل — أنت ماشي بشكل ممتاز جداً!"}
+            ]
+          },
+          {
+            book: "Book 3", level: "A2", unit_num: 58, unit_id: "058",
+            short_tab: "A2 • الـ CV وإنترفيو الشغل",
+            title_en: "Job Hunting, CVs & Interview Essentials",
+            title_ar: "الوحدة 58: البحث عن وظيفة والـ CV وأساسيات الإنترفيو",
+            desc_ar: "جمل جاهزة وقوية للتقديم على الوظائف، وصف مهاراتك، والرد على أسئلة الإنترفيو الشائعة.",
+            sentences: [
+              {id:"1141",en:"I saw your job posting on LinkedIn yesterday.",us:"ay saw yoor jahb POH-sting ahn lingkt-IN YES-ter-day",ar_pron:"آي سا يور جاب بوستينج آن لينكدإن يِستَرداي",ar:"شوفت إعلان الوظيفة بتاعكم على لينكدإن إمبارح."},
+              {id:"1142",en:"I'm applying for the administrative assistant position.",us:"aym uh-PLAY-ing fer dhee ad-MIH-nih-stray-div uh-SIS-tint puh-ZIH-shuhn",ar_pron:"آيم أبلايينج فِر ذي آدمِنِسترايضِڤ أسِستِنت بَزِشِن",ar:"أنا بقدم على وظيفة مساعد إداري."},
+              {id:"1143",en:"I've updated my resume to highlight my main skills.",us:"ayv uhp-DAY-did may REH-zuh-may duh HAY-layt may mayn skilz",ar_pron:"آيڤ أبدايضِد ماي رِزَماي دَ هايلايت ماي ماين سْكيلز",ar:"حدّثت الـ CV بتاعي عشان أُبرز مهاراتي الأساسية."},
+              {id:"1144",en:"Could you tell me a little about yourself?",us:"kud yoo tel mee uh LIH-duhl uh-BOWT yoor-SELF",ar_pron:"كُد يو تِل مي أَ لِضِل أباوت يورسِلف؟",ar:"ممكن تكلمني شوية عن نفسك؟"},
+              {id:"1145",en:"I'm organized, reliable, and eager to learn new things.",us:"aym OR-guh-nayzd, rih-LAY-uh-buhl, uhn EE-ger duh lern noo thingz",ar_pron:"آيم أورجَنايزد، رِلايَبِل، أن إيجَر دَ ليرن نو ثينجز",ar:"أنا منظم، يُعتمد عليا، وعندي شغف أتعلم حاجات جديدة."},
+              {id:"1146",en:"What would you say is your biggest strength?",us:"wuht wud yoo say iz yoor BIH-gist strength",ar_pron:"وَت وُد يو ساي إز يور بِجِست سترِنث؟",ar:"تقول إيه هي أكبر نقطة قوة عندك؟"},
+              {id:"1147",en:"My biggest strength is staying calm when things get busy.",us:"may BIH-gist strength iz STAY-ing kahm wen thingz get BIH-zee",ar_pron:"ماي بِجِست سترِنث إز ستايينج كام وِن ثينجز جِت بيزي",ar:"أكبر نقطة قوة عندي هي إني بفضل هادي لما الشغل يضغط."},
+              {id:"1148",en:"I'm working on improving my public speaking skills.",us:"aym WER-king ahn im-PROO-ving may PUH-blik SPEE-king skilz",ar_pron:"آيم ويركينج آن إمبروڤينج ماي بَبلِك سبيكينج سْكيلز",ar:"شغال حالياً على تطوير مهارة التحدث قدام الناس."},
+              {id:"1149",en:"Why are you interested in working for our company?",us:"way er yoo IN-truh-stid in WER-king fer owr KUHM-puh-nee",ar_pron:"واي إر يو إنترِستِد إن ويركينج فِر آوَر كَمبَني؟",ar:"ليه مهتم تشتغل في شركتنا؟"},
+              {id:"1150",en:"I've heard great things about your work culture and training.",us:"ayv herd grayt thingz uh-BOWT yoor werk KUHL-cher uhn TRAY-ning",ar_pron:"آيڤ هيرد جرايت ثينجز أباوت يور ويرك كَلتْشَر أن تراينينج",ar:"سمعت كلام ممتاز جداً عن بيئة العمل والتدريب عندكم."},
+              {id:"1151",en:"Do you provide training during the first few weeks?",us:"duh yoo pruh-VAYD TRAY-ning DER-ing dhuh ferst fyoo weeks",ar_pron:"دَ يو برَـڤايد تراينينج ديرينج ذَ فيرست فيو ويكس؟",ar:"هل بتقدموا تدريب خلال أول كام أسبوع؟"},
+              {id:"1152",en:"What is the salary range for this role?",us:"wuh-diz dhuh SA-luh-ree raynj fer dhis rohl",ar_pron:"وَضِز ذَ سالَري راينج فِر ذِس رول؟",ar:"إيه متوسط المرتب للوظيفة دي؟"},
+              {id:"1153",en:"Is this position full-time, part-time, or remote?",us:"iz dhis puh-ZIH-shuhn ful-taym, part-taym, er rih-MOHT",ar_pron:"إز ذِس بَزِشِن فُل-تايم، بارت-تايم، إر رِموت؟",ar:"هل الوظيفة دي دوام كامل، ولا جزئي، ولا من البيت؟"},
+              {id:"1154",en:"Are the shifts fixed or rotating?",us:"ar dhuh shifts fikst er ROH-tay-ding",ar_pron:"آر ذَ شِفتس فِكست إر روتايضينج؟",ar:"هل الشيفتات ثابتة ولا متغيرة؟"},
+              {id:"1155",en:"When can you start if you're selected?",us:"wen kan yoo start if yoor sih-LEK-tid",ar_pron:"وِن كان يو ستارت إف يور سِلِكتِد؟",ar:"إمتى تقدر تبدأ لو تم اختيارك؟"},
+              {id:"1156",en:"I'm available to start immediately.",us:"aym uh-VAY-luh-buhl duh star-dih-MEE-dee-it-lee",ar_pron:"آيم أڤايلَبِل دَ ستارضِميديِتلي",ar:"أنا متاح أبدأ فوراً."},
+              {id:"1157",en:"I'm comfortable using Word, Excel, and Google Docs.",us:"aym KUHM-fer-duh-buhl YOO-zing werd, ik-SEL, uhn GOO-guhl dahks",ar_pron:"آيم كَمفَرضَبِل يوزينج ويرد، إكسِل، أن جوجِل داكس",ar:"بعرف أتعامل بسهولة مع وورد وإكسل ومستندات جوجل."},
+              {id:"1158",en:"I don't have direct experience yet, but I learn fast.",us:"ay dohnt hav dih-REKT ik-SPEER-ee-ins yet, buh-day lern fast",ar_pron:"آي دونت هاڤ دِريكت إكسبيريِنس يِت، بَضاي ليرن فاست",ar:"لسه معنديش خبرة مباشرة، بس بتعلم بسرعة."},
+              {id:"1159",en:"When can I expect to hear back about the next step?",us:"wen kan ay ik-SPEKT duh heer bak uh-BOWT dhuh nekst step",ar_pron:"وِن كان آي إكسبِكت دَ هير باك أباوت ذَ نِكست ستيب؟",ar:"إمتى أتوقع أسمع رد بخصوص الخطوة الجاية؟"},
+              {id:"1160",en:"Thank you for the opportunity—it was great talking with you.",us:"thangk yoo fer dhee ah-per-TOO-nuh-dee — it wuhz grayt TAW-king widh yoo",ar_pron:"ثانك يو فِر ذي آبَرتونَضي — إت وَز جرايت توكينج وِذ يو",ar:"شكراً على الفرصة — كان كلام ممتاز جداً مع حضرتك."}
+            ]
+          },
+          {
+            book: "Book 6", level: "B1", unit_num: 146, unit_id: "146",
+            short_tab: "B1 • الأفعال المركبة الأمريكية",
+            title_en: "Level B1 American Phrasal Verbs (Set 1)",
+            title_ar: "الوحدة 146: أشهر الأفعال المركبة الأمريكية في المستوى المتوسط B1",
+            desc_ar: "أقوى الأفعال المركبة اللي بيستخدمها الأمريكيون يومياً في الشغل والكلام الطبيعي بدل الأفعال المدرسية.",
+            sentences: [
+              {id:"2901",en:"Great ideas mean nothing if you don't follow through on them.",us:"grayt ay-DEE-uhz meen NUH-thing if yoo dohnt FAH-loh throo ahn dhuhm",ar_pron:"جرايت آيديـَز مين نَثينج إف يو دونت فالو ثرو آن ذَم",ar:"الأفكار العظيمة ملهاش معنى لو مكملتهاش ونفذتها للآخر."},
+              {id:"2902",en:"Let's iron out the tiny details before we print the final copies.",us:"lets AY-ern owt dhuh TAY-nee DEE-taylz bih-FOR wee print dhuh FAY-nuhl KAH-peez",ar_pron:"لِتس آيَرن آوت ذَ تايني ديتايلز بِفور وي برِنت ذَ فاينِل كابيز",ar:"خلينا نظبّط التفاصيل الصغيرة قبل ما نطبع النسخ النهائية."},
+              {id:"2903",en:"At the end of the day, fluency boils down to daily speaking practice.",us:"at dhee en-duhv dhuh day, FLOO-in-see boylz down duh DAY-lee SPEE-king PRAK-tis",ar_pron:"أت ذي إندَڤ ذَ داي، فلووِنسي بويلز داون دَ دايلي سبيكينج براكتِس",ar:"في النهاية، الطلاقة بتتلخص في التمرين اليومي على الكلام."},
+              {id:"2904",en:"If you work twelve hours every day with zero rest, you'll burn out fast.",us:"if yoo werk twelv OW-erz EV-ree day widh ZEE-roh rest, yool ber-nowt fast",ar_pron:"إف يو ويرك تويلڤ آوِرز إيـڤري داي وِذ زيرو رِست، يول بيرناوت فاست",ar:"لو اشتغلت 12 ساعة كل يوم من غير راحة، هتتحرق وتفصل بسرعة."},
+              {id:"2905",en:"Many stores are slowly phasing out printed paper receipts.",us:"MEH-nee storz er SLOH-lee FAY-zing owt PRIN-did PAY-per rih-SEETS",ar_pron:"مِني ستورز إر سلولي فايزينج آوت برِنضِد بايبَر رِسيتس",ar:"محلات كتير بتلغي الفواتير الورقية المطبوعة بالتدريج."},
+              {id:"2906",en:"She really stepped up when the team leader fell sick last week.",us:"shee REE-lee step-duhp wen dhuh teem LEE-der fel sik last week",ar_pron:"شي ريلي ستيبضَب وِن ذَ تيم ليدَر فِل سِك لاست ويك",ar:"هي شالت المسؤولية وأثبتت نفسها لما قائد الفريق تعب الأسبوع اللي فات."},
+              {id:"2907",en:"Let's rule out any option that costs more than our monthly budget.",us:"lets roo-lowt EH-nee AHP-shuhn dhat kawsts mor dhuhn owr MUHNTH-lee BUH-jit",ar_pron:"لِتس رولاوت إني آبشِن ذَات كاستس مور ذَن آوَر مَنثلي بَجِت",ar:"خلينا نستبعد أي اختيار تكلفته أعلى من ميزانيتنا الشهرية."},
+              {id:"2908",en:"His calm attitude really rubbed off on the rest of the group.",us:"hiz kahm A-duh-tood REE-lee ruhb-dawf ahn dhuh res-duhv dhuh groop",ar_pron:"هِز كام آضَـتود ريلي رَبضاف آن ذَ رِستَڤ ذَ جروب",ar:"هدوؤه فعلاً انتقل وأثّر بالإيجاب على باقي المجموعة."},
+              {id:"2909",en:"I'm trying to zero in on my weak sounds like TH and American R.",us:"aym TRAY-ing duh ZEE-roh in ahn may week sowndz layk tee-aych uhn uh-MAIR-uh-kin ar",ar_pron:"آيم ترايينج دَ زيرو إن آن ماي ويك ساوندز لايك تي-إيتش أن أميرَكِن آر",ar:"بحاول أركز بدقة على الأصوات الضعيفة عندي زي الـ TH والـ R الأمريكي."},
+              {id:"2910",en:"Don't back down when you know your price is fair.",us:"dohnt bak down wen yoo noh yoor prays iz fair",ar_pron:"دونت باك داون وِن يو نو يور برايس إز فير",ar:"متتراجعش لما تكون عارف إن سعرك عادل."},
+              {id:"2911",en:"We need to catch up on three days of unread emails.",us:"wee need duh kach uhp ahn three day-zuhv uhn-RED EE-maylz",ar_pron:"وي نيد دَ كاتش أَب آن ثري دايزَڤ أنرِد إيميلز",ar:"محتاجين نلحق نراجع تلات أيام من الإيميلات اللي متقرتش."},
+              {id:"2912",en:"The new manager brought in fresh energy and simpler systems.",us:"dhuh noo MA-nih-jer braw-din fresh EH-ner-jee uhn SIM-pler SIS-tuhmz",ar_pron:"ذَ نو مانِجَر براضِن فرِش إنَرجي أن سِمبلَر سِستَمز",ar:"المدير الجديد جاب طاقة جديدة وأنظمة أبسط."},
+              {id:"2913",en:"Hold off on buying that phone until the next model drops the price.",us:"hohl-dawf ahn BAY-ing dhat fohn uhn-TIL dhuh nekst MAH-duhl drahps dhuh prays",ar_pron:"هولضاف آن بايينج ذَات فون أنتِل ذَ نِكست ماضِل درابس ذَ برايس",ar:"استنى شوية ومتشتريش الموبايل ده لحد ما الموديل الجديد ينزّل سعره."},
+              {id:"2914",en:"He came across as super polite and well-prepared during the call.",us:"hee kaym uh-KRAWS az SOO-per puh-LAYT uhn wel-prih-PAIRD DER-ing dhuh kawl",ar_pron:"هي كايم أكراس أز سوبَر بَلايت أن وِل-برِبيرد ديرينج ذَ كال",ar:"انطباعه كان مهذب جداً ومستعد كويس أثناء المكالمة."},
+              {id:"2915",en:"Let's flesh out this rough outline with concrete examples.",us:"lets fle-showt dhis ruhf OWT-layn widh kahn-KREET ig-ZAM-puhlz",ar_pron:"لِتس فلِشاوت ذِس رَف آوتلاين وِذ كانكريت إجزامبِلز",ar:"خلينا نطوّر الخطوط العريضة دي بأمثلة عملية."},
+              {id:"2916",en:"She managed to pull off an entire event with almost no budget!",us:"shee MA-nijd duh pul awf an in-TAYR ih-VENT widh AWL-mohst noh BUH-jit",ar_pron:"شي مانِجد دَ بُل أوف أن إنتاير إڤِنت وِذ أولموست نو بَجِت",ar:"قدرت تنجّح فعالية كاملة تقريباً من غير ميزانية!"},
+              {id:"2917",en:"I'm going to cut back on late nights so my mornings feel sharper.",us:"aym GUH-nuh kuht bak ahn layt nayts soh may MOR-ningz feel SHAR-per",ar_pron:"آيم جانا كَت باك آن لايت نايتس سو ماي مورنينجز فيل شاربَر",ar:"هقلل السهر بالليل عشان صباحي يكون أنشط وأصفى."},
+              {id:"2918",en:"Everything fell into place once I committed to one clear schedule.",us:"EV-ree-thing fel in-doo plays wuhns ay kuh-MIH-did duh wuhn kleer SKEH-jool",ar_pron:"إيـڤريثينج فِل إندو بلايس وَنس آي كَمِضِد دَ وَن كلير سكيجول",ar:"كل حاجة اترتبت ومشيت مظبوط أول ما التزمت بجدول واحد واضح."},
+              {id:"2919",en:"We should look into free certifications that strengthen our LinkedIn profile.",us:"wee shud lu-KIN-doo free ser-duh-fuh-KAY-shuhnz dhat STRENG-thin owr lingkt-IN PROH-fayl",ar_pron:"وي شُد لُكِندو فري سِرضَفَكايشِنز ذَات سترِنثِن آوَر لينكدإن بروفايل",ar:"لازم نبحث في الشهادات المجانية اللي تقوّي حسابنا على لينكدإن."},
+              {id:"2920",en:"Don't give up right before things are about to take off!",us:"dohnt giv uhp rayt bih-FOR thingz er uh-BOWT duh tayk awf",ar_pron:"دونت جِڤ أَب رايت بِفور ثينجز إر أباوت دَ تايك أوف",ar:"متستسلمش بالظبط قبل ما الأمور تبدأ تنطلق وتنجح!"}
+            ]
+          },
+          {
+            book: "Book 12", level: "B2+ / C1 Bridge", unit_num: 278, unit_id: "278",
+            short_tab: "B2+ • أسرار النطق المتصل",
+            title_en: "Connected American Speech Mastery: Assimilation, Elision & Flapping",
+            title_ar: "الوحدة 278: أسرار النطق الأمريكي المتصل (الإدغام والحذف والـ Flap-T)",
+            desc_ar: "أسرار الأفلام والمحادثات الأمريكية السريعة التي تنقلك من النطق المدرسي إلى الإيقاع الأمريكي الطبيعي.",
+            sentences: [
+              {id:"5541",en:"In fast General American, 'What did you do?' naturally blends into 'Whadja do?' without sounding sloppy.",us:"in fast JEN-ruhl uh-MAIR-uh-kin, wuh-juh DOO NA-chruh-lee blendz wih-DHOWT SOWN-ding SLAH-pee",ar_pron:"إن فاست جِنرِل أميرَكِن، وَجَ دو ناتشرَلي بلِندز وِذاوت ساوندينج سلابي",ar:"في الإنجليزية الأمريكية السريعة، جملة What did you do بتندمج طبيعياً وتبقى Whadja do من غير ما تبان مكسّرة."},
+              {id:"5542",en:"Notice how the 't' in 'water,' 'better,' and 'letter' softens into a quick tap like a light Arabic 'د'.",us:"NOH-dis how dhuh tee in WAH-der, BEH-der, uhn LEH-der SAW-finz in-doo uh kwik tap layk uh layt d",ar_pron:"نوضِس هاو ذَ تي إن واضَر، بيدَر، أن لِضَر سافِنز إندو أَ كويك تاب لايك أَ لايت د",ar:"لاحظ إزاي حرف t في water و better و letter بينعم لخبطة سريعة شبه الدال الخفيفة."},
+              {id:"5543",en:"When 'did you,' 'would you,' and 'could you' link together, the 'd' and 'y' fuse into a crisp 'j' sound.",us:"wen DIH-joo, WUH-joo, uhn KUH-joo lingk tuh-GEH-dher, dhuh dee uhn way fyooz in-doo uh krisp jay sownd",ar_pron:"وِن دِجو، وُجو، أن كُجو لينك تَجيذَر، ذَ دي أن واي فيوز إندو أَ كرِسب جاي ساوند",ar:"لما did you و would you و could you يتربطوا سوا، حرف d و y بيندمجوا لصوت j نضيف."},
+              {id:"5544",en:"Unstressed function words like 'for,' 'to,' 'and,' and 'of' shrink to tiny schwa sounds so key nouns pop.",us:"uhn-STREST FUHNGK-shuhn werdz layk fer, duh, uhn, uhn uhv shringk duh TAY-nee shwah sowndz soh kee nownz pahp",ar_pron:"أنسترِست فَنكشِن ويردز لايك فِر، دَ، أن، أن أڤ شرينك دَ تايني شوا ساوندز سو كي ناونز باب",ar:"الكلمات الوظيفية غير المشددة زي for و to و and و of بتصغر لصوت schwa خفيف عشان الكلمات المهمة تبرز."},
+              {id:"5545",en:"Linking a final consonant directly onto the next word's vowel—'pick_it_up'—creates smooth American flow.",us:"LING-king uh FAY-nuhl KAHN-suh-nint dih-REKT-lee AHN-doo dhuh nekst werdz VOW-uhl — PIH-kih-DUHP — kree-AYTS smoodh uh-MAIR-uh-kin floh",ar_pron:"لينكينج أَ فاينِل كانسِنِنت دِريكتلي آندو ذَ نِكست ويردز ڤاوِل — بِـكِضَب — كريـآيتس سموذ أميرَكِن فلو",ar:"ربط الحرف الساكن في آخر الكلمة مع الحرف المتحرك في الكلمة اللي بعدها زي pick it up بيعمل انسيابية أمريكية."},
+              {id:"5546",en:"In words like 'interview,' 'internet,' and 'twenty,' Americans frequently drop the 't' after 'n'—sounding like 'innerview.'",us:"in werdz layk IN-der-vyoo, IN-der-net, uhn TWEN-dee, uh-MAIR-uh-kinz FREE-kwint-lee drahp dhuh tee AF-ter en — SOWN-ding layk IN-er-vyoo",ar_pron:"إن ويردز لايك إندَرڤيو، إندَرنِت، أن توينضي، أميرَكِنز فريكوِنتلي دراب ذَ تي آفتَر إن — ساوندينج لايك إنَرڤيو",ar:"في كلمات زي interview و internet و twenty، الأمريكيين غالباً بيسقطوا حرف t بعد n."},
+              {id:"5547",en:"Never clip final voiced consonants abruptly—hold the vowel slightly longer in 'bad' than in 'bat.'",us:"NEH-ver klip FAY-nuhl voyst KAHN-suh-nints uh-BRUHPT-lee — hohld dhuh VOW-uhl SLAYT-lee LAWNG-ger in bad dhuhn in bat",ar_pron:"نِـڤَر كلِب فاينِل ڤويست كانسِنِنتس أبرَبتلي — هولد ذَ ڤاوِل سلايتلي لونجَر إن باد ذَن إن بات",ar:"عمرك ما تقطع الساكن المجهور في الآخر فجأة — مدّ حرف العلة سنة أطول في bad عن bat."},
+              {id:"5548",en:"Contractions like 'I'll,' 'we've,' 'they'd,' and 'should've' aren't lazy—not using them sounds stiff and robotic.",us:"kuhn-TRAK-shuhnz layk ayl, weev, dhayd, uhn SHU-duhv arnt LAY-zee — naht YOO-zing dhuhm sowndz stif uhn roh-BAH-dik",ar_pron:"كَنتراكشِنز لايك آيل، ويڤ، ذايد، أن شُضَڤ آرنت لايزي — نات يوزينج ذَم ساوندز ستِف أن روباضِك",ar:"الاختصارات زي I'll و we've و should've مش كسل — عدم استخدامها بيخلّي كلامك جامد وروبوتي."},
+              {id:"5549",en:"American 'r' is curled back slightly without ever touching the roof of your mouth—never trilled like Spanish.",us:"uh-MAIR-uh-kin ar iz kerld bak SLAYT-lee wih-DHOWT EH-ver TUH-ching dhuh roo-fuhv yoor mowth — NEH-ver trild layk SPA-nish",ar_pron:"أميرَكِن آر إز كيرلد باك سلايتلي وِذاوت إڤَر تَتشينج ذَ روفَڤ يور ماوث — نِـڤَر ترِلد لايك سبانِش",ar:"حرف r الأمريكي بيتلف لورا سنة من غير ما يلمس سقف الحلق — مش مكرر زي الإسباني أو العربي."},
+              {id:"5550",en:"Sentence stress is the heartbeat of English: punch the content words and glide lightly over the grammar glue.",us:"SEN-tins stres iz dhuh HART-bee-duhv ING-glish: puhnch dhuh KAHN-tent werdz uhn glayd LAYT-lee OH-ver dhuh GRA-mer gloo",ar_pron:"سِنتِنس سترِس إز ذَ هارتبيضَڤ إنجلِش: بَنتش ذَ كانتِنت ويردز أن جلايد لايتلي أوڤَر ذَ جرامَر جلو",ar:"تشديد الجملة هو نبض الإنجليزي: اضغط على الكلمات الأساسية وعدّي بخفة على الروابط."},
+              {id:"5551",en:"Notice how 'want to' becomes 'wanna' and 'going to' becomes 'gonna' in relaxed everyday American speech.",us:"NOH-dis how WAHN-duh bih-KUHMZ WAH-nuh uhn GOH-ing duh bih-KUHMZ GUH-nuh in rih-LAKST EV-ree-day uh-MAIR-uh-kin speech",ar_pron:"نوضِس هاو وانضَ بِكَمز وانا أن جوينج دَ بِكَمز جَنا إن رِلاكست إيـڤريداي أميرَكِن سبيتش",ar:"لاحظ إزاي want to بتبقى wanna و going to بتبقى gonna في الكلام الأمريكي اليومي المريح."},
+              {id:"5552",en:"When two identical consonants meet across words—'hot_tea' or 'big_goal'—hold one single longer sound.",us:"wen too ay-DEN-duh-kuhl KAHN-suh-nints meet uh-KRAWS werdz — haht TEE er big GOHL — hohld wuhn SING-guhl LAWNG-ger sownd",ar_pron:"وِن تو آيدِندِكِل كانسِنِنتس ميت أكراس ويردز — هات تي إر بيج جول — هولد وَن سينجِل لونجَر ساوند",ar:"لما حرفين ساكنين متشابهين يتقابلوا بين كلمتين زي hot tea، انطقهم صوت واحد ممدود شوية."},
+              {id:"5553",en:"Practice minimal pairs like 'ship/sheep,' 'full/fool,' and 'pat/pet' in front of a mirror for five minutes daily.",us:"PRAK-tis MIH-nuh-muhl pairz layk ship sheep, ful fool, uhn pat pet in FRUHN-duhv uh MEER-er fer fayv MIH-nits DAY-lee",ar_pron:"براكتِس مِنَمِل بيرز لايك شِب شيب، فُل فول، أن بات بِت إن فرَنضَڤ أَ ميرَر فِر فايڤ مِنِتس دايلي",ar:"اتمرن على الأزواج المتقاربة زي ship/sheep و full/fool قدام المراية خمس دقايق يومياً."},
+              {id:"5554",en:"Thought groups—pausing naturally at commas and phrase boundaries—turn fast speech into crystal-clear meaning.",us:"thawt groops — PAW-zing NA-chruh-lee at KAH-muhz uhn frayz BOWN-dreez — tern fast speech in-doo KRIS-tuhl-kleer MEE-ning",ar_pron:"ثات جروبس — بازينج ناتشرَلي أت كامَز أن فرايز باوندريز — تيرن فاست سبيتش إندو كرِستِل-كلير مينينج",ar:"مجموعات المعنى — الوقوف الطبيعي عند الفواصل ونهاية العبارات — بتحوّل الكلام السريع لمعنى صافي زي الشمس."},
+              {id:"5555",en:"Shadowing Rachel's English or VOA clips at zero-point-nine speed trains your mouth muscles like gym reps.",us:"SHA-doh-ing RAY-chuhlz ING-glish er vee-oh-AY klips at ZEE-roh-poynt-nayn speed traynz yoor mowth MUH-suhlz layk jim reps",ar_pron:"شاضوينج رايتْشِلز إنجلِش إر ڤي-أو-إيه كلِبس أت زيرو-بوينت-ناين سبيد تراينز يور ماوث مَسِلز لايك جِم رِبس",ar:"تقليد مقاطع Rachel's English أو VOA على سرعة 0.9 بيدرّب عضلات بقّك زي تمارين الجيم."},
+              {id:"5556",en:"Clear 'th' sounds—placing the tongue tip gently between the teeth—instantly elevate Arabic-accented English.",us:"kleer tee-AYCH sowndz — PLAY-sing dhuh tuhng tip JENT-lee bih-TWEEN dhuh teeth — IN-stint-lee EH-luh-vayt AIR-uh-bik-AK-sen-tid ING-glish",ar_pron:"كلير تي-آيتش ساوندز — بلايسينج ذَ تَنج تِب جِنتلي بِتوين ذَ تيث — إنستِنتلي إلَـڤايت إيرَبِك-آكسِنتِد إنجلِش",ar:"نطق الـ th بوضوح — طرف اللسان بلطف بين السنان — بيرفع فوراً مستوى نطقك للإنجليزي."},
+              {id:"5557",en:"Keep your jaw relaxed and open slightly wider on American 'ah' vowels like 'hot,' 'job,' and 'coffee.'",us:"keep yoor jaw rih-LAKST uhn OH-pin SLAYT-lee WAY-der ahn uh-MAIR-uh-kin ah VOW-uhlz layk haht, jahb, uhn KAW-fee",ar_pron:"كيب يور جا رِلاكست أن أوبِن سلايتلي وايضَر آن أميرَكِن آ ڤاوِلز لايك هات، جاب، أن كافي",ar:"خلّي فكّك مسترخي وافتحه أوسع سنة في صوت آ الأمريكي في كلمات زي hot و job و coffee."},
+              {id:"5558",en:"Record a sixty-second summary of your day every night and compare week one with week twelve—you'll be amazed.",us:"rih-KORD uh SIKS-dee-SEH-kind SUH-mree uhv yoor day EV-ree nayt uhn kuhm-PAIR week wuhn widh week twelv — yool bee uh-MAYZD",ar_pron:"رِكورد أَ سِكسضي-سِكَند سَمري أڤ يور داي إيـڤري نايت أن كَمبير ويك وَن وِذ ويك تويلڤ — يول بي أمايزد",ar:"سجّل ملخص ستين ثانية ليومك كل ليلة وقارن الأسبوع الأول بالأسبوع الاتناشر — هتنبهر."},
+              {id:"5559",en:"Connected speech isn't about rushing—it's about smooth, relaxed linking between stressed anchor words.",us:"kuh-NEK-tid speech IH-zint uh-BOWT RUH-shing — its uh-BOWT smoodh, rih-LAKST LING-king bih-TWEEN strest ANG-ker werdz",ar_pron:"كَنِكتِد سبيتش إزِنت أباوت رَشينج — إتس أباوت سموذ، رِلاكست لينكينج بِتوين سترِست آنكَر ويردز",ar:"الكلام المتصل مش معناه الكروتة — معناه ربط ناعم ومريح بين الكلمات الأساسية المشددة."},
+              {id:"5560",en:"Master American rhythm and linking, and native speakers will understand you effortlessly on the very first try.",us:"MAS-ter uh-MAIR-uh-kin RIH-dhuhm uhn LING-king, uhn NAY-div SPEE-kerz wil uhn-der-STAND yoo EH-fert-lis-lee ahn dhuh VEH-ree ferst tray",ar_pron:"ماستَر أميرَكِن رِذَم أن لينكينج، أن نايضِڤ سبيكَرز وِل أندَرستاند يو إفِرتلِسلي آن ذَ ڤيري فيرست تراي",ar:"اتقن الإيقاع والربط الأمريكي، وهتلاقي المتحدثين الأصليين بيفهموك بسلاسة من أول مرة."}
+            ]
+          }
+        ]
+      };
+
+      let currentUnit = DATA.units[0], recallMode = false, stopToken = 0, activeAudio = null, preloadedAudio = null, preferredUSVoice = null;
+      const STORAGE_KEY = 'eng6000_sample_mastered_v1';
+      let masteredSet = new Set();
+      try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(s)) masteredSet = new Set(s); } catch (e) {}
+
+      function saveMastered() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredSet))); } catch (e) {}
+        document.getElementById('progressPill').textContent = `✅ الإنجاز: ${masteredSet.size} / 80`;
+      }
+
+      const unitTabs = document.getElementById('unitTabs'), cardsList = document.getElementById('cardsList'), statusText = document.getElementById('statusText'), engineTag = document.getElementById('engineTag');
+      const stickyCtaView = document.getElementById('stickyCtaView'), stickyShadowView = document.getElementById('stickyShadowView'), floatText = document.getElementById('floatText');
+      const deepLinkBanner = document.getElementById('deepLinkBanner'), deepLinkMsg = document.getElementById('deepLinkMsg'), deepLinkPlayBtn = document.getElementById('deepLinkPlayBtn');
+
+      if ('speechSynthesis' in window) {
+        const loadV = () => {
+          const vs = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('en-us'));
+          preferredUSVoice = vs.find(v => /andrew|ava|google us|natural|neural/i.test(v.name)) || vs[0] || null;
+        };
+        loadV(); window.speechSynthesis.onvoiceschanged = loadV;
+      }
+
+      function setShadowBar(active) { stickyCtaView.style.display = active ? 'none' : 'flex'; stickyShadowView.style.display = active ? 'flex' : 'none'; }
+      function stopAll() {
+        stopToken++;
+        if (activeAudio) { try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {} activeAudio = null; }
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+        setShadowBar(false);
+      }
+      function sleep(ms, myToken) {
+        return new Promise(res => { const st = Date.now(), t = setInterval(() => { if (myToken !== stopToken || Date.now() - st >= ms) { clearInterval(t); res(); } }, 75); });
+      }
+      function preloadNext(sid) {
+        try { const a = new Audio(`https://abdelrhman650999999-bit.github.io/6000-us/audio/s${sid}.mp3`); a.preload = 'auto'; preloadedAudio = a; } catch (e) {}
+      }
+      function speakFallback(text, rate, myToken) {
+        return new Promise(res => {
+          if (myToken !== stopToken || !('speechSynthesis' in window)) { res(false); return; }
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate;
+            if (preferredUSVoice) u.voice = preferredUSVoice;
+            u.onend = () => res(true); u.onerror = () => res(false);
+            engineTag.textContent = '⚠️ صوت المتصفح الاحتياطي (اتصل بالإنترنت لصوت Andrew)';
+            window.speechSynthesis.speak(u);
+          } catch (e) { res(false); }
+        });
+      }
+      function playMp3(sid, rate, myToken) {
+        return new Promise(res => {
+          if (myToken !== stopToken) { res(false); return; }
+          const src = `https://abdelrhman650999999-bit.github.io/6000-us/audio/s${sid}.mp3`;
+          const a = (preloadedAudio && preloadedAudio.src === src) ? preloadedAudio : new Audio(src);
+          a.playbackRate = rate; activeAudio = a; let done = false;
+          const finish = ok => { if (done) return; done = true; if (activeAudio === a) activeAudio = null; res(ok); };
+          a.onplaying = () => { engineTag.textContent = '🎙️ صوت Andrew البشري (Neural MP3)'; };
+          a.onended = () => finish(true); a.onerror = () => finish(false);
+          a.play().catch(() => finish(false));
+        });
+      }
+      async function playSentenceOnce(s, myToken, nextSid = null) {
+        if (myToken !== stopToken) return;
+        const rate = parseFloat(document.getElementById('speedSelect').value) || 1.0;
+        const card = document.querySelector(`.s-card[data-sid="${s.id}"]`);
+        document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing'));
+        if (card) { card.classList.add('playing'); card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        statusText.textContent = `🔊 جملة #${s.id}: ${s.en}`;
+        floatText.textContent = `🔊 #${s.id}: ${s.en}`;
+        if (nextSid) preloadNext(nextSid);
+        const ok = await playMp3(s.id, rate, myToken);
+        if (!ok && myToken === stopToken) await speakFallback(s.en, rate, myToken);
+      }
+      async function playSingleSentence(s) {
+        stopAll(); const myToken = stopToken;
+        const repeats = parseInt(document.getElementById('repeatSelect').value, 10) || 1;
+        const pauseMs = parseInt(document.getElementById('pauseSelect').value, 10) || 2500;
+        for (let r = 0; r < repeats; r++) {
+          if (myToken !== stopToken) return;
+          await playSentenceOnce(s, myToken);
+          if (r < repeats - 1 && myToken === stopToken) { statusText.textContent = `🎙️ كرّر بصوت عالٍ الآن... (${r + 2}/${repeats})`; await sleep(pauseMs, myToken); }
+        }
+        if (myToken === stopToken) { document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing')); statusText.textContent = `✅ تم تشغيل الجملة #${s.id}`; }
+      }
+      async function playUnitShadowing() {
+        stopAll(); const myToken = stopToken; setShadowBar(true);
+        const repeats = parseInt(document.getElementById('repeatSelect').value, 10) || 1;
+        const pauseMs = parseInt(document.getElementById('pauseSelect').value, 10) || 2500;
+        const list = currentUnit.sentences;
+        for (let i = 0; i < list.length; i++) {
+          const s = list[i], nextSid = (i + 1 < list.length) ? list[i + 1].id : null;
+          for (let r = 0; r < repeats; r++) {
+            if (myToken !== stopToken) return;
+            await playSentenceOnce(s, myToken, nextSid);
+            if (myToken !== stopToken) return;
+            const sec = (pauseMs / 1000).toFixed(1);
+            statusText.textContent = `🎙️ دورك الآن! كرّر الجملة #${s.id} بصوت عالٍ (${sec} ث)...`;
+            floatText.textContent = `🎙️ كرّر #${s.id} (${i + 1}/${list.length}) — وقفة ${sec}ث`;
+            await sleep(pauseMs, myToken);
+          }
+        }
+        if (myToken === stopToken) { setShadowBar(false); document.querySelectorAll('.s-card.playing').forEach(el => el.classList.remove('playing')); statusText.textContent = `🎉 ممتاز! أنهيت ترديد الوحدة ${currentUnit.unit_num} بالكامل!`; }
+      }
+
+      const esc = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function renderTabs() {
+        unitTabs.innerHTML = '';
+        DATA.units.forEach(u => {
+          const btn = document.createElement('button');
+          btn.className = 'u-tab' + (u.unit_id === currentUnit.unit_id ? ' active' : '');
+          btn.innerHTML = `<div><div class="u-tab-title">${esc(u.short_tab)}</div><div class="u-tab-sub">الوحدة ${u.unit_num} • الجمل ${u.sentences[0].id}–${u.sentences[19].id}</div></div><span class="u-tab-lvl">${es
