@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تجربة مجانية ناطقة • 6,000 جملة أمريكية</title>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#081519;color:#f3f7f8;padding:14px;line-height:1.6}
+    .box{max-width:820px;margin:auto;background:#0e242a;border:1px solid #e6bf68;border-radius:12px;padding:16px}
+    h1{color:#f5d88f;font-size:1.15rem;margin-bottom:8px}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .tab{background:#133038;color:#fff;border:1px solid #e6bf68;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+    .tab.active{background:#e6bf68;color:#081519}
+    .card{background:#122d34;border:1px solid rgba(230,191,104,.3);border-radius:10px;padding:12px;margin-top:10px}
+    .row{display:flex;gap:10px;align-items:center;direction:ltr}
+    .play{width:38px;height:38px;border-radius:50%;border:1px solid #e6bf68;background:#1b5c63;color:#f5d88f;font-size:1rem;cursor:pointer}
+    .en{font-weight:700;text-align:left;direction:ltr}
+    .ar{color:#c8f2e6;margin-top:6px}
+    .cta{margin-top:18px;background:#102f36;border:2px solid #e6bf68;border-radius:12px;padding:14px;text-align:center}
+    .btn{display:inline-block;margin-top:10px;background:#e6bf68;color:#081519;text-decoration:none;padding:10px 18px;border-radius:9px;font-weight:800}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎧 عينة مجانية ناطقة — موسوعة أهم 6,000 جملة أمريكية</h1>
+    <p style="color:#9eb7be;font-size:.9rem">م/ عبدالرحمن أحمد • جرّب النطق الأمريكي البشري مباشرة قبل الطلب</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+    <div class="cta">
+      <div style="font-weight:800;color:#f5d88f">👑 عرض الإطلاق (لأول 30 نسخة): المشغّل الكامل + 12 كتاب بـ 75 جنيه فقط بدل 150 جنيه</div>
+      <div style="font-size:.85rem;margin-top:4px">الدفع فودافون كاش فقط • استلام فوري مدى الحياة بدون اشتراكات</div>
+      <a class="btn" href="https://www.facebook.com/share/1FtTpiALPN/" target="_blank">اطلب النسخة الكاملة عبر فيسبوك ↗</a>
+    </div>
+  </div>
+  <script>
+    const UNITS=[
+      {id:"020",name:"A1 • الوحدة 20: الدردشة السريعة",s:[
+        {id:"0381",en:"Sounds good to me!",ar:"تمام ومناسب جداً ليا!"},
+        {id:"0382",en:"That makes total sense.",ar:"الكلام ده منطقي تماماً."},
+        {id:"0383",en:"Fair enough—I agree with you.",ar:"كلام معقول — أتفق معاك."},
+        {id:"0384",en:"I have no idea, honestly.",ar:"بصراحة، معنديش أي فكرة."},
+        {id:"0385",en:"Give me a second—I'll be right back.",ar:"إديني ثانية — راجعلك حالاً."}
+      ]},
+      {id:"058",name:"A2 • الوحدة 58: الإنترفيو والـ CV",s:[
+        {id:"1141",en:"I saw your job posting on LinkedIn yesterday.",ar:"شوفت إعلان الوظيفة بتاعكم على لينكدإن إمبارح."},
+        {id:"1144",en:"Could you tell me a little about yourself?",ar:"ممكن تكلمني شوية عن نفسك؟"},
+        {id:"1147",en:"My biggest strength is staying calm when things get busy.",ar:"أكبر نقطة قوة عندي هي إني بفضل هادي لما الشغل يضغط."},
+        {id:"1156",en:"I'm available to start immediately.",ar:"أنا متاح أبدأ فوراً."}
+      ]},
+      {id:"146",name:"B1 • الوحدة 146: الأفعال المركبة",s:[
+        {id:"2901",en:"Great ideas mean nothing if you don't follow through on them.",ar:"الأفكار العظيمة ملهاش معنى لو مكملتهاش ونفذتها للآخر."},
+        {id:"2904",en:"If you work twelve hours every day with zero rest, you'll burn out fast.",ar:"لو اشتغلت 12 ساعة كل يوم من غير راحة، هتتحرق وتفصل بسرعة."},
+        {id:"2918",en:"Everything fell into place once I committed to one clear schedule.",ar:"كل حاجة اترتبت ومشيت مظبوط أول ما التزمت بجدول واحد واضح."}
+      ]},
+      {id:"278",name:"B2+ • الوحدة 278: النطق المتصل",s:[
+        {id:"5541",en:"In fast General American, 'What did you do?' naturally blends into 'Whadja do?'",ar:"في الإنجليزية الأمريكية السريعة، What did you do بتندمج طبيعياً وتبقى Whadja do."},
+        {id:"5542",en:"Notice how the 't' in 'water,' 'better,' and 'letter' softens into a quick tap.",ar:"لاحظ إزاي حرف t في water و better و letter بينعم لخبطة سريعة."},
+        {id:"5560",en:"Master American rhythm and linking, and native speakers will understand you effortlessly.",ar:"اتقن الإيقاع والربط الأمريكي، وهتلاقي المتحدثين الأصليين بيفهموك بسلاسة."}
+      ]}
+    ];
+    let cur=UNITS[0],aud=null;
+    function playS(id,en){
+      if(aud){try{aud.pause()}catch(e){}}
+      aud=new Audio("https://abdelrhman650999999-bit.github.io/6000-us/audio/s"+id+".mp3");
+      aud.play().catch(()=>{
+        if("speechSynthesis"in window){
+          window.speechSynthesis.cancel();
+          const u=new SpeechSynthesisUtterance(en);u.lang="en-US";
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+    function render(){
+      const t=document.getElementById("tabs"),l=document.getElementById("list");
+      t.innerHTML="";
+      UNITS.forEach(u=>{
+        const b=document.createElement("button");
+        b.className="tab"+(u.id===cur.id?" active":"");
+        b.textContent=u.name;
+        b.onclick=()=>{cur=u;render()};
+        t.appendChild(b);
+      });
+      l.innerHTML=cur.s.map(x=>`<div class="card"><div class="row"><button class="play" onclick="playS('${x.id}','${x.en.replace(/'/g,"\\'")}')">▶</button><div style="flex:1"><div class="en">#${x.id} — ${x.en}</div></div></div><div class="ar">${x.ar}</div></div>`).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
