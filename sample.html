@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>تجربة مجانية ناطقة • موسوعة أهم 6,000 جملة أمريكية • م/ عبدالرحمن أحمد</title>
+  <style>
+    :root {
+      --bg: #081519;
+      --bg-grad: radial-gradient(circle at top right, #12363c 0%, #081519 55%, #050d10 100%);
+      --card: #0e242a;
+      --card-hover: #133038;
+      --card-border: rgba(230, 191, 104, 0.24);
+      --gold: #e6bf68;
+      --gold-bright: #f5d88f;
+      --gold-dim: rgba(230, 191, 104, 0.14);
+      --teal: #1b5c63;
+      --text: #f3f7f8;
+      --muted: #9eb7be;
+      --success: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 92px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 14px 13px 36px; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(20, 68, 74, 0.95), rgba(10, 28, 33, 0.96));
+      border: 1.5px solid rgba(230, 191, 104, 0.45); border-radius: var(--radius); margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+    .sample-chip {
+      display: inline-block; background: linear-gradient(135deg, #ecc976, #d4a648);
+      color: #091a1e; font-size: 0.72rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .brand-title { font-size: 1.06rem; font-weight: 800; color: var(--gold-bright); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .progress-pill {
+      display: flex; align-items: center; gap: 7px; background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.8rem; color: var(--gold); font-weight: 700;
+    }
+    .tabs-panel { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
+    .tabs-label { font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+    .unit-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .unit-tabs { grid-template-columns: 1fr; } }
+    .u-tab {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px; padding: 10px 12px; text-align: right; cursor: pointer; color: var(--text);
+      font-family: inherit; transition: all 0.18s ease; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .u-tab:hover { border-color: var(--gold); background: rgba(230, 191, 104, 0.08); }
+    .u-tab.active {
+      background: linear-gradient(135deg, rgba(230, 191, 104, 0.22), rgba(27, 92, 99, 0.42));
+      border: 1.5px solid var(--gold-bright); box-shadow: 0 0 14px rgba(230, 191, 104, 0.2);
+    }
+    .u-tab-title { font-size: 0.86rem; font-weight: 800; color: #fff; }
+    .u-tab.active .u-tab-title { color: var(--gold-bright); }
+    .u-tab-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .u-tab-lvl {
+      background: var(--gold-dim); color: var(--gold-bright); border: 1px solid rgba(230, 191, 104, 0.4);
+      border-radius: 8px; padding: 3px 8px; font-size: 0.72rem; font-weight: 800; direction: ltr; white-space: nowrap;
+    }
+    .u-tab.active .u-tab-lvl { background: var(--gold); color: #091a1e; }
+    .deeplink-banner {
+      display: none; background: linear-gradient(135deg, rgba(230, 191, 104, 0.22), rgba(27, 92, 99, 0.38));
+      border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .deeplink-banner.show { display: flex; }
+    .unit-hero {
+      background: linear-gradient(135deg, #133c42 0%, #0d272d 100%);
+      border: 1px solid rgba(230, 191, 104, 0.42); border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badge {
+      display: inline-block; background: var(--gold-dim); color: var(--gold-bright);
+      border: 1px solid rgba(230, 191, 104, 0.4); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; direction: ltr;
+    }
+    .h-en { font-size: 1.18rem; font-weight: 800; color: #ffffff; direction: ltr; text-align: left; margin-bottom: 4px; }
+    .h-ar { font-size: 1rem; color: var(--gold-bright); font-weight: 700; margin-bottom: 4px; }
+    .h-desc { font-size: 0.83rem; color: #cfe0e4; margin-bottom: 13px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, #ecc976, #d4a648); color: #091a1e; box-shadow: 0 4px 14px rgba(230, 191, 104, 0.3); }
+    .btn-stop { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-outline.active { background: rgba(230, 191, 104, 0.2); border-color: var(--gold); color: var(--gold-bright); }
+    .studio-settings {
+      margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; color: var(--muted);
+    }
+    .setting-group { display: flex; align-items: center; gap: 5px; }
+    .setting-group select {
+      background: #09181c; color: var(--text); border: 1px solid rgba(230, 191, 104, 0.32);
+      border-radius: 8px; padding: 5px 8px; font-size: 0.78rem; font-family: inherit;
+    }
+    .status-bar {
+      background: rgba(9, 24, 28, 0.94); border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 9px 13px; margin-bottom: 12px; font-size: 0.83rem; color: var(--gold-bright);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .engine-tag {
+      font-size: 0.73rem; color: #a7f3d0; background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 999px; font-weight: 700;
+    }
+    .cards-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 13px 14px; }
+    .s-card.playing { border-color: var(--gold-bright); background: #163b44; box-shadow: 0 0 22px rgba(230, 191, 104, 0.28); }
+    .s-card.target-highlight { border: 2px solid var(--gold-bright); }
+    .s-card.mastered { border-right: 4px solid var(--success); }
+    .card-top { display: flex; align-items: flex-start; gap: 11px; direction: ltr; }
+    .play-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+    .s-num {
+      font-size: 0.72rem; font-weight: 800; color: var(--gold); background: rgba(230, 191, 104, 0.12);
+      border: 1px solid rgba(230, 191, 104, 0.3); padding: 2px 7px; border-radius: 999px; min-width: 44px; text-align: center;
+    }
+    .play-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #1b5c63, #0f363b); color: var(--gold-bright);
+      font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .play-btn:hover, .s-card.playing .play-btn { background: var(--gold); color: #091a1e; }
+    .text-col { flex: 1; min-width: 0; }
+    .s-en { font-size: 1.06rem; font-weight: 700; color: #ffffff; text-align: left; direction: ltr; margin-bottom: 6px; cursor: pointer; }
+    .s-pron-box {
+      background: rgba(230, 191, 104, 0.08); border: 1px solid rgba(230, 191, 104, 0.2);
+      border-radius: 9px; padding: 7px 10px; margin-bottom: 7px;
+    }
+    .s-us { font-size: 0.84rem; color: #f4d68c; direction: ltr; text-align: left; }
+    .s-ar-pron { font-size: 0.83rem; color: #d6e4e7; direction: rtl; text-align: right; margin-top: 3px; }
+    .s-ar { font-size: 0.97rem; font-weight: 700; color: #c8f2e6; direction: rtl; text-align: right; }
+    .recall-hidden .s-en, .recall-hidden .s-pron-box { filter: blur(7px); user-select: none; }
+    .recall-hidden.revealed .s-en, .recall-hidden.revealed .s-pron-box { filter: none; }
+    .recall-hint { display: none; font-size: 0.74rem; color: var(--gold); margin-bottom: 4px; direction: rtl; text-align: right; }
+    .recall-hidden:not(.revealed) .recall-hint { display: block; }
+    .card-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.76rem;
+    }
+    .check-btn {
+      background: transparent; border: 1px solid rgba(255, 255, 255, 0.16); color: var(--muted);
+      border-radius: 8px; padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 0.75rem; font-weight: 700;
+    }
+    .check-btn.done { background: rgba(52, 211, 153, 0.16); border-color: var(--success); color: var(--success); }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(145deg, #102f36 0%, #0a1b24 100%);
+      border: 2px solid var(--gold); border-radius: 16px; padding: 20px 18px; text-align: center;
+    }
+    .lock-pill {
+      display: inline-block; background: rgba(230, 191, 104, 0.16); border: 1px solid rgba(230, 191, 104, 0.5);
+      color: var(--gold-bright); font-size: 0.78rem; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .cta-title { font-size: 1.2rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
+    .cta-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; line-height: 1.65; }
+    .btn-cta-big { width: 100%; max-width: 440px; justify-content: center; padding: 13px 20px; font-size: 0.98rem; border-radius: 12px; }
+    .pay-note { margin-top: 10px; font-size: 0.78rem; color: #a7f3d0; font-weight: 700; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(7, 20, 24, 0.97);
+      border-top: 1.5px solid rgba(230, 191, 104, 0.45); padding: 9px 13px; display: flex; justify-content: center; z-index: 50;
+    }
+    .sticky-inner { width: 100%; max-width: 920px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sticky-text { font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-bar">
+      <div>
+        <div class="sample-chip">🎁 عينة مجانية ناطقة بصوت أمريكي بشري حقيقي</div>
+        <div class="brand-title">🎧 موسوعة أهم 6,000 جملة في الإنجليزية الأمريكية (A1 → B2+)</div>
+        <div class="brand-sub">إعداد وتأليف: م/ عبدالرحمن أحمد • جرّب 4 وحدات مختارة (80 جملة) من أصل 300 وحدة</div>
+      </div>
+      <div class="progress-pill" id="progressPill">✅ الإنجاز: 0 / 80</div>
+    </div>
+    <div class="tabs-panel">
+      <div class="tabs-label">👇 اختار أي مستوى من الـ 4 وحدات دول وجرّب الصوت البشري ووضع الترديد (Shadowing) بنفسك:</div>
+      <div class="unit-tabs" id="unitTabs"></div>
+    </div>
+    <div class="deeplink-banner" id="deepLinkBanner">
+      <div id="deepLinkMsg" style="font-weight:700; color:var(--gold-bright); font-size:0.86rem;"></div>
+      <button class="btn btn-gold" id="deepLinkPlayBtn">▶ تشغيل الصوت الآن</button>
+    </div>
+    <div class="unit-hero">
+      <div class="hero-top">
+        <div class="badge" id="unitBadge">BOOK 01 • LEVEL A1 • UNIT 020</div>
+        <span style="font-size:0.76rem; color:var(--muted);">20 جملة ناطقة • صوت بشري Neural MP3</span>
+      </div>
+      <h1 class="h-en" id="unitEn">Loading...</h1>
+      <div class="h-ar" id="unitAr"></div>
+      <div class="h-desc" id="unitDesc"></div>
+      <div class="controls-row">
+        <button class="btn btn-gold" id="btnShadow">🔊 تشغيل الوحدة كاملة (Shadowing)</button>
+        <button class="btn btn-stop" id="btnStop">⏹ إيقاف</button>
+        <button class="btn btn-outline" id="btnRecall">👁️ وضع الاختبار (إخفاء الإنجليزي)</button>
+      </div>
+      <div class="studio-settings">
+        <div class="setting-group">
+          <span>⏱️ وقفة الترديد:</span>
+          <select id="pauseSelect">
+            <option value="1500">1.5 ثانية (سريع)</option>
+            <option value="2500" selected>2.5 ثانية (مثالي)</option>
+            <option value="3500">3.5 ثانية (مريح)</option>
+            <option value="5000">5 ثوانٍ (جمل طويلة)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>⚡ السرعة:</span>
+          <select id="speedSelect">
+            <option value="0.75">0.75x (بطيء)</option>
+            <option value="0.88">0.88x (واضح)</option>
+            <option value="1.0" selected>1.0x (طبيعي أمريكي)</option>
+            <option value="1.15">1.15x (سريع)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <span>🔁 تكرار:</span>
+          <select id="repeatSelect">
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div id="statusText">جاهز للتشغيل — اضغط على أي زر ▶ لسماع النطق الأمريكي البشري فوراً.</div>
+      <div class="engine-tag" id="engineTag">🎙️ صوت أمريكي بشري (Neural MP3)</div>
+    </div>
+    <div class="cards-list" id="cardsList"></div>
+    <div class="cta-box" id="orderBox">
+      <div class="lock-pill">🔒 باقي 296 وحدة كاملة (5,920 جملة ناطقة) في النسخة الكاملة</div>
+      <div class="cta-title">عجبك الأسلوب والصوت البشري؟ امتلك الموسوعة الكاملة مدى الحياة!</div>
+      <div class="cta-sub">
+        المشغّل الصوتي التفاعلي الكامل لـ <strong>6,000 جملة أمريكية بصوت بشري حقيقي</strong> (من التأسيس <strong>A1</strong> حتى الطلاقة المتقدمة <strong>B2+ وجسر C1</strong> بـ صفر تكرار) + <strong>12 كتاب مراجعة تفاعلي</strong> (713 صفحة) — معاك مدى الحياة بدون اشتراكات!
+      </div>
+      <div class="single-offer-card" style="background:linear-gradient(135deg, rgba(230,191,104,0.16), rgba(16,47,54,0.75)); border:1.8px solid #f5d88f; border-radius:14px; padding:16px 15px; margin-bottom:16px; text-align:center;">
+        <div style="display:inline-block; background:#dc2626; color:#fff; font-size:0.75rem; font-weight:900; padding:3px 13px; border-radius:999px; margin-bottom:8px;">🔥 عرض الإطلاق (لأول 30 نسخة فقط — خصم 50%)</div>
+        <div style="font-size:1.02rem; font-weight:800; color:#f5d88f; margin-bottom:6px;">👑 المشغّل الصوتي الكامل + الـ 12 كتاباً على بعض</div>
+        <div style="margin-bottom:10px;">
+          <span style="font-size:1.8rem; font-weight:900; color:#ffffff;">75 جنيه فقط</span>
+          <span style="font-size:0.95rem; color:#9eb7be; text-decoration:line-through; margin-right:8px;">بدل 150 جنيه</span>
+        </div>
+        <div style="text-align:right; font-size:0.82rem; color:#e2f1f3; line-height:1.85; max-width:540px; margin:0 auto; background:rgba(0,0,0,0.22); border-radius:10px; padding:10px 13px; border:1px solid rgba(255,255,255,0.08);">
+          ✅ <strong>المشغّل التفاعلي الكامل (6,000 صوت بشري Neural MP3)</strong> شغّال من موبايلك مدى الحياة<br/>
+          ✅ <strong>وضع الترديد (Shadowing)</strong> + <strong>وضع الاختبار</strong> + <strong>بحث فوري</strong> في الـ 6,000 جملة<br/>
+          ✅ <strong>12 كتاب مراجعة متدرج (300 وحدة • 713 صفحة)</strong> من الصفر A1 حتى B2+ وجسر C1<br/>
+          ✅ <strong>دفع مرة واحدة فقط</strong> بدون اشتراكات شهرية — استلام فوري بعد التحويل
+        </div>
+      </div>
+      <a class="btn btn-gold btn-cta-big" href="https://www.facebook.com/share/1FtTpiALPN/" target="_blank" rel="noopener">
+        💬 اطلب النسخة الكاملة الآن عبر صفحتنا على فيسبوك ↗
+      </a>
+      <div class="pay-note">⚡ الدفع: فودافون كاش فقط • الاستلام فوري بعد التحويل مباشرة</div>
+    </div>
+  </div>
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner" id="stickyCtaView">
+      <div class="sticky-text">🔥 عرض أول 30 نسخة: المشغّل الكامل + 12 كتاب بـ 75ج بس (بدل 150ج)</div>
+      <a class="btn btn-gold" href="https://www.facebook.com/share/1FtTpiALPN/" target="_blank" rel="noopener" style="padding:8px 14px; font-size:0.82rem; white-space:nowrap;">اطلبها الآن 💬</a>
+    </div>
+    <div class="sticky-inner" id="stickyShadowView" style="display:none;">
+      <div class="sticky-text" id="floatText">🔊 جاري تشغيل وضع الترديد...</div>
+      <button class="btn btn-stop" id="floatStopBtn" style="padding:7px 13px; font-size:0.82rem;">⏹ إيقاف</button>
+    </div>
+  </div>
+
